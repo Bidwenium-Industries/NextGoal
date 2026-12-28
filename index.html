@@ -448,7 +448,7 @@ const blankGoal=()=>({item:'',category:'custom',quote:'',initial:'',cap:'',limit
 const fresh=()=>({g:null,choices:{},log:[],entries:{},version:1,pending:null,lastMilestonePct:0})
 const demoState=()=>({g:{...demo},choices:{},log:[],entries:{},version:1,pending:null,lastMilestonePct:25})
 let s=fresh(),page=0,eventName='base',notice='',token=null,pendingDeposit=null,celebrateBanner='',urlStatus=''
-let setupMode='manual',urlParsedOk=false,setupErrors=[],needsReconfirm=false
+let setupMode='url',urlParsedOk=false,setupErrors=[],needsReconfirm=false
 let chatHistory=[]
 
 const TIPS={
@@ -548,7 +548,7 @@ const sample=g=>Boolean(g)&&['item','future','allIn','staged','stable','quote','
 
 function go(i){
  if(i>0&&!s.g){notice='Set up and save a goal first — or click "Try Aarav’s Bike Example" to explore right away.';page=0;render();window.scrollTo(0,0);return}
- if(i===0){draftGoal=s.g?{...s.g}:blankGoal();setupErrors=[];needsReconfirm=false}
+ if(i===0){draftGoal=s.g?{...s.g}:blankGoal();setupMode=s.g?'manual':'url';setupErrors=[];needsReconfirm=false}
  page=i;token=null;render();window.scrollTo(0,0)
 }
 
