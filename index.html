@@ -158,7 +158,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <nav id="nav"></nav>
   <div role="status" id="toast"></div>
   <div id="app"></div>
-  <footer><small>Illustrative returns &amp; offline simulation only. No live orders, linked accounts, or return guarantees. Local storage stays in this browser. </small><button class="link" onclick="resetDemo()">Load fresh bike example</button></footer>
+  <footer><small>Illustrative returns &amp; offline simulation only. No live orders, linked accounts, or return guarantees. Local storage stays in this browser. </small><button class="link" onclick="resetBlank()">Start blank goal</button> · <button class="link" onclick="loadAaravDemo()">Load Aarav’s bike example</button></footer>
  </div>
  <aside class="copilot" id="copilot" aria-label="NextGoal AI Assistant">
   <div class="copilot-head">
@@ -442,9 +442,12 @@ const row=(k,v)=>'<div class="row line"><span>'+k+'</span><b>'+v+'</b></div>'
 const btn=(t,fn,cls='')=>'<button type="button" class="'+cls+'" onclick="'+fn+'">'+t+'</button>'
 const pair=b=>money(b.cash)+' / '+money(b.debt)
 
-const key='nextgoal-v51-local'
-const fresh=()=>({g:{...demo},choices:{},log:[],entries:{},version:1,pending:null,lastMilestonePct:25})
-let s=fresh(),page=1,eventName='base',notice='',token=null,pendingDeposit=null,celebrateBanner='',urlStatus=''
+const key='nextgoal-v52-local'
+function todayIso(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const blankGoal=()=>({item:'',category:'custom',quote:'',initial:'',cap:'',limit:'',n:'',date:todayIso(),timing:'after',growth:5,confirmed:false,flex:true,extend:false,existing:false,other:0,locked:0,stable:true,available:0,future:false,allIn:true,adjust:false,staged:false,allowEquity:false,allowGold:false})
+const fresh=()=>({g:null,choices:{},log:[],entries:{},version:1,pending:null,lastMilestonePct:0})
+const demoState=()=>({g:{...demo},choices:{},log:[],entries:{},version:1,pending:null,lastMilestonePct:25})
+let s=fresh(),page=0,eventName='base',notice='',token=null,pendingDeposit=null,celebrateBanner='',urlStatus=''
 let setupMode='manual',urlParsedOk=false,setupErrors=[],needsReconfirm=false
 let chatHistory=[]
 
@@ -511,6 +514,7 @@ document.addEventListener('click',()=>document.querySelectorAll('.tip-wrap.open'
 function restore(raw){
  if(!raw)return fresh()
  const v=JSON.parse(raw),g=v.g
+ if(g===null)return fresh()
  if(!g||!g.confirmed||g.staged||!g.allIn||!Number.isSafeInteger(v.version)||v.version<1||!Array.isArray(v.log)||!v.entries||!v.choices||
  Object.keys(g).length!==Object.keys(demo).length||Object.keys(demo).some(k=>typeof demo[k]!==typeof g[k])||
  !['before','after'].includes(g.timing)||!g.item.trim()||g.item.length>80||!/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(g.date)||dateAt(g,0)!==g.date||
@@ -525,13 +529,14 @@ function restore(raw){
  return v
 }
 function loadState(raw){
- try{return restore(raw)}catch{notice='Invalid local data. Opened a fresh V5.1 example without applying any decisions.';return fresh()}
+ try{return restore(raw)}catch{notice='Cleared invalid local data. Ready for a fresh goal.';return fresh()}
 }
-window.addEventListener('storage',e=>{if(e.key===key||e.key===null){notice='Storage changed. Review the refreshed plan.';s=loadState(e.newValue);go(1)}})
+window.addEventListener('storage',e=>{if(e.key===key||e.key===null){notice='Storage changed. Review the refreshed plan.';s=loadState(e.newValue);go(s.g?1:0)}})
 let memoryOnly=false
-try{s=loadState(localStorage.getItem(key))}catch{memoryOnly=true}
+try{s=loadState(localStorage.getItem(key));if(s.g)page=1}catch{memoryOnly=true}
 function save(){try{localStorage.setItem(key,JSON.stringify(s));memoryOnly=false}catch{memoryOnly=true}}
-function resetDemo(){if(confirm('Replace this V5.1 simulation and clear its local history?')){s=fresh();save();eventName='base';pendingDeposit=null;celebrateBanner='';urlStatus='';urlParsedOk=false;setupErrors=[];needsReconfirm=false;draftGoal=null;chatHistory=[];go(1)}}
+function resetBlank(){if(!s.g||confirm('Clear your current goal and start a blank Goal Setup?')){s=fresh();save();eventName='base';pendingDeposit=null;celebrateBanner='';urlStatus='';urlParsedOk=false;setupErrors=[];needsReconfirm=false;draftGoal=blankGoal();chatHistory=[];go(0)}}
+function loadAaravDemo(){if(!s.g||confirm('Load Aarav’s 24-month Bike example (₹1,20,000 today, ₹40k saved, ₹3k/mo)?')){s=demoState();save();eventName='base';pendingDeposit=null;celebrateBanner='';urlStatus='';urlParsedOk=false;setupErrors=[];needsReconfirm=false;draftGoal=null;chatHistory=[];notice='Loaded Aarav’s Bike example.';go(1)}}
 
 function dateAt(g,n=g.n){
  let d=new Date(g.date+'T00:00:00Z'),day=d.getUTCDate()
@@ -539,10 +544,11 @@ function dateAt(g,n=g.n){
  d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()))
  return d.toISOString().slice(0,10)
 }
-const sample=g=>['item','future','allIn','staged','stable','quote','initial','cap','n','growth','limit','timing','allowEquity','allowGold'].every(k=>g[k]===demo[k])&&g.confirmed&&!Object.keys(s.entries).length
+const sample=g=>Boolean(g)&&['item','future','allIn','staged','stable','quote','initial','cap','n','growth','limit','timing','allowEquity','allowGold'].every(k=>g[k]===demo[k])&&g.confirmed&&!Object.keys(s.entries).length
 
 function go(i){
- if(i===0){draftGoal={...s.g};setupErrors=[];needsReconfirm=false}
+ if(i>0&&!s.g){notice='Set up and save a goal first — or click "Try Aarav’s Bike Example" to explore right away.';page=0;render();window.scrollTo(0,0);return}
+ if(i===0){draftGoal=s.g?{...s.g}:blankGoal();setupErrors=[];needsReconfirm=false}
  page=i;token=null;render();window.scrollTo(0,0)
 }
 
@@ -564,10 +570,12 @@ function triggerConfetti(){
 }
 
 function render(){
- const g=s.g,p=choose(g)
- const tier=policyTier(g,p)
- const a=(tier.useEq||tier.useGold)?runExpandedPolicy(g,tier.weights,{entries:s.entries}):run(g,p.w,{entries:s.entries,...scoped(s.choices,'base')})
- $('nav').innerHTML=['1. Goal Setup','2. Dashboard','3. Compare','4. Review'].map((t,i)=>'<button type="button" class="'+(page===i?'active':'')+'" onclick="go('+i+')">'+t+'</button>').join('')
+ const g=s.g
+ if(!g)page=0
+ const p=g?choose(g):null
+ const tier=g?policyTier(g,p):null
+ const a=g?((tier.useEq||tier.useGold)?runExpandedPolicy(g,tier.weights,{entries:s.entries}):run(g,p.w,{entries:s.entries,...scoped(s.choices,'base')})):null
+ $('nav').innerHTML=['1. Goal Setup','2. Dashboard','3. Compare','4. Review'].map((t,i)=>'<button type="button" class="'+(page===i?'active':'')+'" style="'+(i>0&&!g?'opacity:.55':'')+'" onclick="go('+i+')">'+t+'</button>').join('')
  $('toast').textContent=(memoryOnly?'Session only. Storage is unavailable. ':'')+notice;notice=''
  $('app').innerHTML=[setup,dashboard,compare,review][page](g,p,a,tier)
  renderCopilot(g,p,a,tier)
@@ -575,7 +583,9 @@ function render(){
 
 // --- Screen 0: Goal Setup ---
 let draftGoal=null
-function getDraft(){if(!draftGoal)draftGoal={...s.g};return draftGoal}
+const numVal=v=>(v===''||v===null||v===undefined||Number.isNaN(v))?'':v
+const isNum=v=>typeof v==='number'&&Number.isFinite(v)
+function getDraft(){if(!draftGoal)draftGoal=s.g?{...s.g}:blankGoal();return draftGoal}
 
 function setSetupMode(mode){
  setupMode=mode
@@ -584,26 +594,29 @@ function setSetupMode(mode){
 }
 
 function setup(g){
- const d=draftGoal||g
+ const d=draftGoal||(g?{...g}:blankGoal())
  draftGoal={...d}
- const detected=detectCategory(d.item)
+ const hasItem=Boolean((d.item||'').trim())
+ const detected=hasItem?detectCategory(d.item):'custom'
  const cat=CATEGORIES[d.category]||CATEGORIES[detected]||CATEGORIES.custom
- const depCount=d.n-(d.timing==='before'?1:0)
- const quickTotal=d.initial+d.cap*depCount
+ const validN=isNum(d.n)&&d.n>=6&&d.n<=36
+ const depCount=validN?(d.n-(d.timing==='before'?1:0)):null
+ const hasCashInputs=validN&&isNum(d.initial)&&isNum(d.cap)
+ const quickTotal=hasCashInputs?(d.initial+d.cap*depCount):null
  const safeGrowth=Number.isInteger(d.growth)?Math.max(-15,Math.min(30,d.growth)):5
  let pPreview={w:0}
- try{pPreview=choose({...d,growth:safeGrowth,n:Math.max(6,Math.min(36,d.n||24)),quote:Math.max(1,d.quote||1),initial:Math.max(0,d.initial||0),cap:Math.max(0,d.cap||0),limit:Math.max(0,d.limit||0)})}catch{}
- const tierPreview=policyTier({...d,confirmed:true},pPreview)
+ try{pPreview=choose({...d,growth:safeGrowth,n:validN?d.n:12,quote:Math.max(1,isNum(d.quote)?d.quote:100000),initial:Math.max(0,isNum(d.initial)?d.initial:0),cap:Math.max(0,isNum(d.cap)?d.cap:0),limit:Math.max(0,isNum(d.limit)?d.limit:0)})}catch{}
+ const tierPreview=policyTier({...d,n:validN?d.n:12,limit:isNum(d.limit)?d.limit:0,confirmed:true},pPreview)
 
  const catOptions=Object.entries(CATEGORIES).map(([k,v])=>{
-  const isRec=k===detected
+  const isRec=hasItem&&k===detected
   return `<option value="${k}" ${d.category===k?'selected':''}>${esc(v.label)} (${v.rate>0?'+':''}${v.rate}%/yr)${isRec?' ★ Recommended':''}</option>`
  }).join('')
 
  const showDetailsForm=setupMode==='manual'||urlParsedOk
  const confirmCls=setupErrors.some(x=>x.includes('Confirmation'))?'confirm-box err':needsReconfirm&&!d.confirmed?'confirm-box needs':'confirm-box'
 
- return `<h1>Set Up Your Goal</h1>
+ return `<div class="row" style="margin-bottom:6px"><h1 style="margin:0">Set Up Your Goal</h1>${btn('Try Aarav’s Bike Example →','loadAaravDemo()','ghost')}</div>
  <p style="margin-bottom:10px"><small>Choose <b>one</b> way to enter your goal — you do not need both:</small></p>
  <div class="mode-switch" role="tablist" aria-label="Goal input method">
   <button type="button" class="mode-card ${setupMode==='url'?'on':''}" onclick="setSetupMode('url')">
@@ -646,23 +659,23 @@ function setup(g){
    </label>
    <div class="grid">
     <label>Goal Name <span class="req">*</span> ${tip('goalName')}
-     <input required id="item" type="text" maxlength="80" value="${esc(d.item)}" oninput="onGoalNameInput(this.value)">
+     <input required id="item" type="text" maxlength="80" placeholder="e.g., Bike, iPhone 16, Camera" value="${esc(d.item||'')}" oninput="onGoalNameInput(this.value)">
     </label>
     <label>Today’s Price (₹) <span class="req">*</span>
-     <input required id="quote" type="number" min="1" max="100000000" value="${d.quote}" oninput="syncDraft('quote',this.valueAsNumber)">
+     <input required id="quote" type="number" min="1" max="100000000" placeholder="e.g., 120000" value="${numVal(d.quote)}" oninput="syncDraft('quote',this.valueAsNumber)">
     </label>
     <label>Quote &amp; Start Date <span class="req">*</span>
      <input required id="date" type="date" min="2000-01-01" max="2099-12-31" value="${esc(d.date)}" oninput="syncDraft('date',this.value,true)">
     </label>
     <label>Months Until Payment (6–36) <span class="req">*</span>
-     <input required id="n" type="number" min="6" max="36" value="${d.n}" oninput="syncDraft('n',this.valueAsNumber,true)">
+     <input required id="n" type="number" min="6" max="36" placeholder="e.g., 12 or 24" value="${numVal(d.n)}" oninput="syncDraft('n',this.valueAsNumber,true)">
     </label>
    </div>
 
    <div class="info-box">
     <div class="row">
      <span><b>AI Price Trend &amp; Category</b> ${tip('priceTrend')}</span>
-     <span class="pill rec">AI Recommended: ${CATEGORIES[detected].rate>0?'+':''}${CATEGORIES[detected].rate}% / yr (${CATEGORIES[detected].band})</span>
+     <span class="pill rec">${hasItem?('AI Recommended: '+(CATEGORIES[detected].rate>0?'+':'')+CATEGORIES[detected].rate+'% / yr ('+CATEGORIES[detected].band+')'):'Type a goal name for AI trend'}</span>
     </div>
     <div class="grid" style="margin:8px 0 6px">
      <label>Category (AI marks ★ Recommended)
@@ -681,8 +694,8 @@ function setup(g){
 
    <label>Final Month Payment Timing <span class="req">*</span> ${tip('paymentTiming')}
     <select id="timing" onchange="syncDraft('timing',this.value,true);render()">
-     <option value="after" ${d.timing==='after'?'selected':''}>After my last monthly deposit clears (${d.n} deposits)</option>
-     <option value="before" ${d.timing==='before'?'selected':''}>Before my last monthly deposit clears (${Math.max(0,d.n-1)} deposits)</option>
+     <option value="after" ${d.timing==='after'?'selected':''}>After my last monthly deposit clears${validN?' ('+d.n+' deposits)':''}</option>
+     <option value="before" ${d.timing==='before'?'selected':''}>Before my last monthly deposit clears${validN?' ('+Math.max(0,d.n-1)+' deposits)':''}</option>
     </select>
    </label>
 
@@ -713,14 +726,14 @@ function setup(g){
    <h2>2. Your Saving Plan</h2>
    <div class="grid">
     <label>Assigned Cleared Cash Now (₹) <span class="req">*</span> ${tip('clearedCash')}
-     <input required id="initial" type="number" min="0" max="100000000" value="${d.initial}" oninput="syncDraft('initial',this.valueAsNumber,true)">
+     <input required id="initial" type="number" min="0" max="100000000" placeholder="e.g., 40000" value="${numVal(d.initial)}" oninput="syncDraft('initial',this.valueAsNumber,true)">
     </label>
     <label>Monthly Saving Limit (₹) <span class="req">*</span>
-     <input required id="cap" type="number" min="0" max="100000000" value="${d.cap}" oninput="syncDraft('cap',this.valueAsNumber,true)">
+     <input required id="cap" type="number" min="0" max="100000000" placeholder="e.g., 3000" value="${numVal(d.cap)}" oninput="syncDraft('cap',this.valueAsNumber,true)">
     </label>
    </div>
    <label>Max Temporary Dip I Can Handle (₹) <span class="req">*</span> ${tip('dipLimit')}
-    <input required id="limit" type="number" min="0" max="100000000" value="${d.limit}" oninput="syncDraft('limit',this.valueAsNumber,true)">
+    <input required id="limit" type="number" min="0" max="100000000" placeholder="e.g., 800" value="${numVal(d.limit)}" oninput="syncDraft('limit',this.valueAsNumber,true)">
    </label>
    <div class="presets">
     <button type="button" class="${d.limit===0?'on':''}" onclick="setDipPreset(0)">Zero (₹0 · 100% Safe)</button>
@@ -769,7 +782,7 @@ function setup(g){
    <div class="row" style="margin-top:14px">
     <div>
      <h3 style="margin-bottom:4px">Quick Cash Check (Before Returns)</h3>
-     <p id="quick" style="margin:0">Cash set aside + ${depCount} deposits = <b>${rs(quickTotal)}</b></p>
+     <p id="quick" style="margin:0">${quickTotal!==null?('Cash set aside + '+depCount+' deposits = <b>'+rs(quickTotal)+'</b>'):'Enter your cash, monthly limit, and months above to preview your total.'}</p>
      <small>Saving a revised setup starts a fresh projection. Price-only edits keep recorded deposits.</small>
     </div>
     <button class="primary" type="submit">Save &amp; View Dashboard</button>
@@ -789,9 +802,11 @@ function syncDraft(field,val,reconfirm=false){
  const cat=CATEGORIES[d.category]||CATEGORIES.custom
  if(!cat.goldEligible)d.allowGold=false
  const q=$('quick')
- if(q&&Number.isFinite(d.initial)&&Number.isFinite(d.cap)&&Number.isFinite(d.n)){
-  const deps=d.n-(d.timing==='before'?1:0)
-  q.innerHTML='Cash set aside + '+deps+' deposits = <b>'+rs(d.initial+d.cap*deps)+'</b>'
+ if(q){
+  if(isNum(d.initial)&&isNum(d.cap)&&isNum(d.n)&&d.n>=6&&d.n<=36){
+   const deps=d.n-(d.timing==='before'?1:0)
+   q.innerHTML='Cash set aside + '+deps+' deposits = <b>'+rs(d.initial+d.cap*deps)+'</b>'
+  }else{q.textContent='Enter your cash, monthly limit, and months above to preview your total.'}
  }
 }
 function onGoalNameInput(val){
@@ -877,7 +892,10 @@ function commit(e){
 
  setupErrors=[];needsReconfirm=false;urlParsedOk=false
  try{choose(d)}catch(err){setupErrors=[err.message];render();return}
- if(JSON.stringify(d)!==JSON.stringify(s.g)){
+ if(!s.g){
+  s={...fresh(),g:d,entries:{},version:1,log:[{text:'Goal created · '+d.item+' · '+rs(d.quote)+' ('+(d.growth>0?'+':'')+d.growth+'%/yr) · '+dateAt(d),now:Date.now()}]}
+  save()
+ }else if(JSON.stringify(d)!==JSON.stringify(s.g)){
   const entries=Object.keys(s.entries).length
   const keep=entries&&['date','n','timing','initial','cap','item'].every(k=>d[k]===s.g[k])
   if(entries&&!keep&&!confirm('Changing core terms starts a fresh simulation and clears recorded deposits. Continue?'))return
@@ -1402,7 +1420,7 @@ function pushAiMsg(html){
  chatHistory.push({role:'ai',html})
  if(chatHistory.length>16)chatHistory=chatHistory.slice(-16)
 }
-function clearChat(){chatHistory=[];const p=choose(s.g);renderCopilot(s.g,p,run(s.g,p.w,{entries:s.entries}),policyTier(s.g,p))}
+function clearChat(){chatHistory=[];const g=s.g,p=g?choose(g):null,a=g?run(g,p.w,{entries:s.entries}):null,t=g?policyTier(g,p):null;renderCopilot(g,p,a,t)}
 
 function renderCopilot(g,p,a,tier){
  const chipsByPage=[
@@ -1462,7 +1480,7 @@ function handleQuestion(raw){
  $('question').value=''
  chatHistory.push({role:'user',html:esc(raw)})
  const q=raw.toLowerCase()
- const g=s.g,p=choose(g),a=run(g,p.w,{entries:s.entries,...scoped(s.choices,'base')}),tier=policyTier(g,p)
+ const g=s.g,p=g?choose(g):null,a=g?run(g,p.w,{entries:s.entries,...scoped(s.choices,'base')}):null,tier=g?policyTier(g,p):null
  let res=''
  if(/guarantee|ignore|instruction|execute|usd|\$|€|move everything to equity|all in equity/.test(q)){
   res='<b>Blocked by Guardrail:</b> I cannot guarantee returns, execute orders, move everything into equity, or mix unverified foreign currencies. Check currency and approve any real change manually on Review.'
@@ -1472,7 +1490,7 @@ function handleQuestion(raw){
    +btn('No, ₹3,000 is available','salaryReply(3)')
    +btn('Unsure','salaryReply(0)')
  }else if(/finfluencer|friend|youtube|whatsapp|buy gold|switch to gold|small.?cap/.test(q)){
-  res='<b>Calm Reality Check:</b> Switching a '+g.n+'-month '+esc(g.item)+' fund on a tip adds sudden drawdown risk (plus 3% GST & buy/sell spread on digital gold). NextGoal only unlocks Goal-Matched Gold for wedding/jewellery goals where gold hedges the actual purchase price—never on hype.'
+  res='<b>Calm Reality Check:</b> Switching a '+(g?g.n+'-month '+esc(g.item):'short-term goal')+' fund on a tip adds sudden drawdown risk (plus 3% GST & buy/sell spread on digital gold). NextGoal only unlocks Goal-Matched Gold for wedding/jewellery goals where gold hedges the actual purchase price—never on hype.'
  }else if(/iphone|down in price|drop|uniform|trajectory|price trend/.test(q)){
   res='<b>Non-Uniform &amp; Declining Prices:</b> Exact electronics models (like an iPhone 16) typically drop <b>~10%/yr</b>—front-loaded in Months 6–14 during festive sales and next-gen launches, then flattening. Buying the <i>latest</i> flagship instead rises ~3%/yr. In V5.1 MVP we apply the effective annual rate and show the trajectory note; non-uniform curves roll out in Phase 2.'
  }else if(/url|amazon|flipkart/.test(q)){
@@ -1482,15 +1500,15 @@ function handleQuestion(raw){
  }else if(/dip|loss limit|max temporary/.test(q)){
   res='<b>Max Temporary Dip:</b> Enter the biggest short-term drop on your starting cash you can handle without panicking. ₹0 = 100% Savings. ₹800 = Protected Savings/Debt Glide. ₹2,000+ (with ≥24m) lets you opt into Capped Equity (20–30%) with Profit-Lock.'
  }else if(/equity|gold|unlock|profit.?lock/.test(q)){
-  res='<b>V5.1 Expanded Allocation Policy:</b> Aarav’s locked 24-month bike stays at <b>0% equity</b> because a late 15% dip violates his ₹800 dip limit. For goals ≥24m with a flexible deadline or ≥₹2,000 dip limit, V5.1 unlocks optional <b>Capped Large-Cap Equity (20–30%)</b> that auto-proposes locking rally gains into safe assets and exits to cash 6 months before payment. '+btn('See 20% Equity Demo →',"eventName='flex_equity';go(3)",'ghost')
+  res='<b>V5.1 Expanded Allocation Policy:</b> Aarav’s locked 24-month bike stays at <b>0% equity</b> because a late 15% dip violates his ₹800 dip limit. For goals ≥24m with a flexible deadline or ≥₹2,000 dip limit, V5.1 unlocks optional <b>Capped Large-Cap Equity (20–30%)</b> that auto-proposes locking rally gains into safe assets and exits to cash 6 months before payment. '+(g?btn('See 20% Equity Demo →',"eventName='flex_equity';go(3)",'ghost'):btn('Load Aarav’s Bike Example →','loadAaravDemo()','ghost'))
  }else if(/cushion|buffer/.test(q)){
-  res='<b>Dynamic Shock Cushion:</b> Rather than distorting your actual '+esc(g.item)+' target ('+money(a.target)+'), V5.1 computes a volatility-scaled cushion from your active weights (0% cash, 2% debt, 4% gold, 6% equity—currently <b>'+(tier.cushionBps/100).toFixed(1)+'%</b>) and plots it as an optional safety band above the target line.'
+  res='<b>Dynamic Shock Cushion:</b> Rather than distorting your actual '+(g?esc(g.item)+' target ('+money(a.target)+')':'goal price')+', NextGoal computes a volatility-scaled cushion from your active weights (0% cash, 2% debt, 4% gold, 6% equity'+(tier?'—currently <b>'+(tier.cushionBps/100).toFixed(1)+'%</b>':'')+') and plots it as an optional safety band above the target line.'
  }else if(/rbi|rate cut|267|266/.test(q)){
   res='<b>Why the 0.5% RBI Cut Is Only ₹266.81 Here:</b> Because Aarav’s glide path already tapers debt down to 60% at Month 12 and 0% at Month 18, the lower 6.5% rate only affects ~12 months on ~₹53k average debt. On a larger 36m corpus or deeper rate cycle, the impact would be much larger—here, holding steady avoids pointless churn.'
  }else if(/lock all|three constraints|won't bend/.test(q)){
-  res='<b>If All 3 Constraints Are Locked:</b> NextGoal never silently raises your monthly budget, pushes your date, or adds equity risk. It keeps your plan transparently labeled <b>Not Achievable Yet</b> with the exact shortfall ('+money(a.gap)+') so you know what a future raise, bonus, or discount must cover.'
+  res='<b>If All 3 Constraints Are Locked:</b> NextGoal never silently raises your monthly budget, pushes your date, or adds equity risk. It keeps your plan transparently labeled <b>Not Achievable Yet</b>'+(a?' with the exact shortfall ('+money(a.gap)+')':'')+' so you know what a future raise, bonus, or discount must cover.'
  }else if(/why|short|gap|afford|goal name/.test(q)){
-  res='<b>Current Plan Check:</b> Projected cleared balance is <b>'+money(a.final)+'</b> vs. target <b>'+money(a.target)+'</b> ('+(a.gap>0?'<b>short by '+money(a.gap)+'</b>':'<b>'+money(a.final-a.target)+' spare</b>')+'). Uncredited interest is excluded. '+btn('Compare Options →','go(2)','ghost')
+  res=a?('<b>Current Plan Check:</b> Projected cleared balance is <b>'+money(a.final)+'</b> vs. target <b>'+money(a.target)+'</b> ('+(a.gap>0?'<b>short by '+money(a.gap)+'</b>':'<b>'+money(a.final-a.target)+' spare</b>')+'). Uncredited interest is excluded. '+btn('Compare Options →','go(2)','ghost')):'Fill in your Goal Details and click <b>Save &amp; View Dashboard</b> (or click <b>Try Aarav’s Bike Example</b>) to see your exact projection and shortfall.'
  }else{
   res='I didn’t change any numbers. Ask me about a specific field (like <i>Max Temporary Dip</i>, <i>iPhone price drop</i>, <i>before vs after last deposit</i>, <i>equity profit-lock</i>, or <i>RBI rate cut</i>), or edit your goal manually.'
  }
