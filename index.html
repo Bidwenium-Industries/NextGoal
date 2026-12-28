@@ -1,0 +1,1503 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='21%25' y1='9%25' x2='79%25' y2='91%25'%3E%3Cstop offset='0%25' stop-color='%2316c9ac'/%3E%3Cstop offset='52%25' stop-color='%2316c9ac'/%3E%3Cstop offset='52%25' stop-color='%23ffffff'/%3E%3Cstop offset='58%25' stop-color='%23ffffff'/%3E%3Cstop offset='58%25' stop-color='%23546de5'/%3E%3Cstop offset='100%25' stop-color='%23546de5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3C/svg%3E"><title>NextGoal V5.1 • AI-First Goal Investing inside Groww</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f6;color:#142f36;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#fff;border-bottom:1px solid #dce6e7;position:sticky;top:0;z-index:20}
+header>div{max-width:1360px;margin:auto;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#103e41}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-text strong{font-size:21px;letter-spacing:-.7px;color:#103e41}
+.brand-text span{font-size:11px;font-weight:600;color:#51676e;letter-spacing:.2px}
+.shell{max-width:1360px;margin:auto;padding:18px 24px 32px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+.workspace{min-width:0}
+.copilot{position:sticky;top:76px;background:#fff;border:1px solid #d7e5e4;border-radius:18px;padding:18px;box-shadow:0 6px 24px rgba(16,62,65,.06);display:flex;flex-direction:column;max-height:calc(100vh - 96px)}
+.copilot-head{border-bottom:1px solid #ebf0f1;padding-bottom:12px;margin-bottom:12px}
+.copilot-head h2{margin:0 0 6px;font-size:17px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.beta-badge{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:3px 9px;font-size:11px;font-weight:700;background:#eef2ff;color:#3b4cc0;border:1px solid #d5ddff}
+.voice-pill{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:650;background:#e6faf4;color:#006958;border:1px solid #bcead9;margin-top:4px}
+.chat-log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px;min-height:200px;max-height:46vh;margin-bottom:12px}
+.msg{padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
+.msg.ai{background:#f1f7f6;border:1px solid #ddeae8;color:#142f36;align-self:stretch}
+.msg.user{background:#103e41;color:#fff;align-self:flex-end;max-width:92%}
+.msg button{margin:6px 4px 0 0;padding:6px 10px;font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font-size:12px;padding:5px 9px;border-radius:16px;background:#f4f8f8;border:1px solid #d5e2e3;color:#1b4d52;font-weight:600;cursor:pointer}
+.chip:hover{background:#e1f6ef;border-color:#007c66}
+.chat-form{display:flex;gap:8px}
+.chat-form input{flex:1;margin:0;padding:9px 11px;font-size:13.5px}
+.chat-form button{padding:9px 14px;font-size:13.5px;white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+small,label,.muted{color:#51676e;font-size:13px}
+.req{color:#dc2626;font-weight:700}
+nav{display:flex;gap:6px;margin:0 0 20px;border-bottom:1px solid #d6dfe1;background:#f3f6f6}
+button,input,select{font:inherit;border:1px solid #cedbdc;border-radius:10px;padding:10px 13px;color:inherit;background:#fff;max-width:100%}
+button{cursor:pointer;font-weight:600;color:#006958}
+button:hover{background:#e1f6ef}
+nav button{border:0;background:none;border-radius:0;color:#536970;font-size:14px;padding:12px 16px}
+nav .active{color:#007862;border-bottom:3px solid #007862}
+button.primary{background:#007c66;color:#fff;border-color:#007c66}
+button.primary:hover{background:#005d50}
+button.ghost{background:#f7fafa;color:#1d474d;border-color:#d4e1e2}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:28px;letter-spacing:-.9px}
+h2{font-size:18px}
+h3{font-size:15px}
+section,details{padding:20px;border-radius:16px;background:#fff;margin-bottom:16px;border:1px solid #e0e8e9;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:650}
+details[open]>summary{margin-bottom:12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.grid>*{min-width:0}
+.kpi3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.15)}
+.kpi3 h2{margin:2px 0 0;font-size:20px}
+input:not([type=checkbox]),select{width:100%;margin:5px 0;color:#18323a}
+input[type=checkbox]{accent-color:#007c66}
+label{display:block;margin:4px 0}
+.hero{background:#103e41;color:#fff;border:0;padding:24px}
+.hero small{color:#b6e1d9}
+.big{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-1.2px;line-height:1.15}
+.big-of{font-size:clamp(18px,2.4vw,24px);font-weight:500;color:#9cd6cc;letter-spacing:-.4px}
+.pill{display:inline-block;border-radius:30px;padding:4px 11px;font-size:12px;background:#dbf6ed;color:#086554;font-weight:650}
+.pill.rec{background:#e0f7ef;color:#006958;border:1px solid #96dec6}
+.pill.warn{background:#fff4df;color:#8a4f06;border:1px solid #f4d396}
+.pill.red{background:#fdecec;color:#a61b1b;border:1px solid #f5bcbc}
+.pill.purple{background:#eef2ff;color:#3949ab;border:1px solid #c7d2fe}
+.pill.dark{background:rgba(255,255,255,.14);color:#e6fff9}
+.status-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 16px;border-radius:14px;margin-bottom:14px;font-weight:650;font-size:14.5px;border:1.5px solid}
+.status-red{background:#fff1f1;color:#991b1b;border-color:#fca5a5}
+.status-amber{background:#fffbeb;color:#92400e;border-color:#fcd34d}
+.status-green{background:#ecfdf5;color:#065f46;border-color:#6ee7b7}
+.status-icon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-weight:800;margin-right:8px;font-size:13px}
+.status-red .status-icon{background:#dc2626;color:#fff}
+.status-amber .status-icon{background:#d97706;color:#fff}
+.status-green .status-icon{background:#059669;color:#fff}
+.note{background:#fff4df;color:#764609;border-radius:12px;padding:13px;margin:12px 0;font-size:13.5px}
+.err-box{background:#fff1f1;color:#991b1b;border:1.5px solid #f87171;border-radius:12px;padding:13px 15px;margin:12px 0;font-size:13.5px;font-weight:600}
+.confirm-box{border:1.5px solid #cbd9db;border-radius:12px;padding:14px;margin-top:12px;background:#f8fbfb}
+.confirm-box.needs{border-color:#d97706;background:#fffbeb}
+.confirm-box.err{border-color:#dc2626;background:#fff1f1}
+.info-box{background:#eef8f6;color:#124449;border:1px solid #c7e6e1;border-radius:12px;padding:12px;margin:10px 0;font-size:13px}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.mode-card{text-align:left;padding:14px 16px;border-radius:14px;border:2px solid #d5e2e3;background:#fff;color:#142f36;transition:all .15s}
+.mode-card:hover{border-color:#007c66;background:#f7fcfb}
+.mode-card.on{border-color:#007c66;background:#ecfaf5;box-shadow:0 4px 14px rgba(0,124,102,.1)}
+.mode-card b{display:block;font-size:14.5px;margin-bottom:3px;color:#0f3e41}
+.mode-card small{display:block;font-size:12.5px;color:#51676e;font-weight:400}
+.url-bar{background:#f7fbfa;border:1.5px dashed #8bc9bd;border-radius:14px;padding:16px;margin-bottom:16px}
+.url-row{display:flex;gap:8px;margin-top:8px}
+.url-row input{margin:0;flex:1}
+.seg-group{margin:10px 0}
+.seg-label{font-size:13px;font-weight:600;color:#274950;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#eef3f4;padding:4px;border-radius:11px}
+.seg button{border:0;background:transparent;color:#456067;padding:8px 10px;font-size:13px;border-radius:8px;font-weight:600}
+.seg button.on{background:#fff;color:#006958;box-shadow:0 1px 4px rgba(0,0,0,.09)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.presets button{padding:5px 10px;font-size:12px;border-radius:8px}
+.presets button.on{background:#007c66;color:#fff;border-color:#007c66}
+.tip-wrap{position:relative;display:inline-flex;align-items:center;vertical-align:middle;margin-left:4px}
+.tip-btn{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;padding:0;font-size:11px;font-weight:800;background:#e4f0ef;color:#0f5c51;border:1px solid #bdd9d6;line-height:1}
+.tip-pop{display:none;position:absolute;left:0;top:24px;width:270px;z-index:40;background:#102f34;color:#eef7f7;padding:11px 12px;border-radius:11px;font-size:12.5px;line-height:1.45;font-weight:400;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.tip-wrap:hover .tip-pop,.tip-wrap.open .tip-pop{display:block}
+.tip-pop .ask-ai-btn{margin-top:8px;display:inline-block;background:#16c9ac;color:#0b2c2a;border:0;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:700}
+.tip-pop .ask-ai-btn:hover{background:#59e5cd}
+.dual-bar{position:relative;height:13px;border-radius:10px;background:#245155;margin:14px 0 8px;overflow:hidden}
+.dual-bar .proj{position:absolute;left:0;top:0;bottom:0;background:rgba(203,213,225,.38);transition:width .3s ease}
+.dual-bar .act{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#10b981,#34d399);border-radius:10px;transition:width .3s ease}
+.rail{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.mile{border:1.5px solid #dce6e7;border-radius:12px;padding:10px 8px;text-align:center;background:#fafcfc}
+.mile.hit{border-color:#16b599;background:#e8fbf5}
+.mile b{display:block;font-size:13px;color:#103e41}
+.mile small{display:block;font-size:11px;line-height:1.3;margin-top:3px}
+.recovery-card{border:2px solid #f59e0b;background:#fffdf4;border-radius:14px;padding:16px;margin:12px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.line{padding:9px 0;border-bottom:1px solid #ebf0f1}
+.line:last-child{border:none}
+.line b{overflow-wrap:anywhere}
+.chart{display:block;width:100%;height:auto;margin:6px 0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#51676e;margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:12px;height:3.5px;display:inline-block;border-radius:2px}
+footer{padding:10px 0 24px}
+.link{border:none;padding:4px 6px;background:transparent;color:#006958;text-decoration:underline;font-weight:600}
+#toast{color:#005a4c;margin-bottom:12px;font-weight:600;min-height:0}
+table{width:100%;font-size:13px;text-align:right;border-collapse:collapse;display:block;overflow-x:auto}
+td,th{padding:7px 6px;border-bottom:1px solid #eee;white-space:nowrap}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #748af5}
+.confetti-layer{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden}
+.confetti-piece{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1}85%{opacity:1}100%{transform:translateY(96vh) rotate(540deg);opacity:0}}
+@media(max-width:960px){
+ .shell{grid-template-columns:1fr;padding:14px}
+ .copilot{position:static;max-height:none}
+ .chat-log{max-height:280px}
+}
+@media(max-width:730px){
+ header>div{padding:12px 14px}
+ .cols,.mode-switch{grid-template-columns:1fr}
+ .kpi3{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr;gap:10px}
+ .rail{grid-template-columns:repeat(2,1fr)}
+ section,details,.hero{padding:16px}
+ nav button{font-size:13px;padding:10px 6px;flex:1}
+ h1{font-size:23px}
+ .tip-pop{left:auto;right:0;width:240px}
+ input,select{font-size:16px}
+}
+</style>
+<header>
+ <div>
+  <div class="brand" aria-label="NextGoal by Groww">
+   <i aria-hidden="true" style="display:inline-block;width:30px;height:30px;border-radius:50%;flex-shrink:0;background:linear-gradient(145deg,#16c9ac 52%,#fff 52% 58%,#546de5 58%)"></i>
+   <div class="brand-text"><strong>NextGoal</strong><span>Goal-First Investing · Groww</span></div>
+  </div>
+  <div class="row"><span class="pill">V5.1 · AI-First Simulation</span><span class="beta-badge">Groww PMx 2027</span></div>
+ </div>
+</header>
+<div class="shell">
+ <div class="workspace">
+  <nav id="nav"></nav>
+  <div role="status" id="toast"></div>
+  <div id="app"></div>
+  <footer><small>Illustrative returns &amp; offline simulation only. No live orders, linked accounts, or return guarantees. Local storage stays in this browser. </small><button class="link" onclick="resetDemo()">Load fresh bike example</button></footer>
+ </div>
+ <aside class="copilot" id="copilot" aria-label="NextGoal AI Assistant">
+  <div class="copilot-head">
+   <h2><span>Explain or Ask About Your Goal</span><button class="link" type="button" style="font-size:12px" onclick="clearChat()">Clear</button></h2>
+   <div class="voice-pill">🎙️ Voice in 20+ Indian Languages · <b>Beta</b> (Groww GR-1 stack)</div>
+   <small style="display:block;margin-top:6px">Explains terms, clarifies cash flow &amp; trade-offs · Deterministic engine owns all math · Cannot move money</small>
+  </div>
+  <div class="chips" id="chatChips"></div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <form class="chat-form" id="ask">
+   <input id="question" aria-label="Ask NextGoal AI" placeholder="Ask any term, raise, dip, or tip...">
+   <button class="primary" type="submit">Ask</button>
+  </form>
+ </aside>
+</div>
+<div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+<script>
+
+const demo={item:'Bike',category:'bike',quote:120000,initial:40000,cap:3000,limit:800,n:24,date:'2026-12-23',timing:'after',growth:5,confirmed:true,flex:true,extend:false,existing:false,other:0,locked:0,stable:true,available:40000,future:false,allIn:true,adjust:false,staged:false,allowEquity:false,allowGold:false}
+
+const CATEGORIES={
+ bike:{label:'Two-Wheeler / Bike',rate:5,band:'4% to 7% / yr',trajectory:'Annual OEM step-ups (roughly steady by year)',nonUniform:'OEM price revisions happen 1–2× per year; Phase 2 models discrete dealer price cycles.',goldEligible:false,fxExposed:false,electronics:false},
+ electronics_same:{label:'Phone / Laptop (Exact Same Model)',rate:-10,band:'-15% to -6% / yr',trajectory:'Front-loaded drop in Months 6–14 (festive sales & next-gen launch), then flattens',nonUniform:'Non-uniform curve: steep early drop then floor. Annual effective rate used in MVP; non-uniform curve planned in Phase 2.',goldEligible:false,fxExposed:true,electronics:true},
+ electronics_latest:{label:'Phone / Laptop (Latest Model at Buy Date)',rate:3,band:'1% to 5% / yr',trajectory:'Annual flagship launch pricing + USD/INR pass-through',nonUniform:'Discrete step-up at annual launch; Phase 2 tracks flagship release cadence.',goldEligible:false,fxExposed:true,electronics:true},
+ camera:{label:'Camera / Creator Gear',rate:4,band:'2% to 6% / yr',trajectory:'Moderate imported-gear price creep; bodies soften late-cycle while lenses hold value',nonUniform:'Tracks USD/INR import rates; Phase 2 separates camera bodies from lenses.',goldEligible:false,fxExposed:true,electronics:true},
+ wedding_gold:{label:'Wedding / Jewellery (Gold-Linked)',rate:8,band:'6% to 12% / yr',trajectory:'Seasonal wedding spikes + global bullion & INR swings (non-uniform)',nonUniform:'Goal-Matched Gold (up to 20%) is eligible as a direct liability hedge when confirmed.',goldEligible:true,fxExposed:true,electronics:false},
+ education:{label:'Certification / Tuition Course',rate:7,band:'5% to 10% / yr',trajectory:'Discrete once-a-year fee hikes per cohort or academic year',nonUniform:'Annual fee jumps; FX sensitivity applies for international programs.',goldEligible:false,fxExposed:true,electronics:false},
+ travel:{label:'Domestic / International Trip',rate:6,band:'4% to 9% / yr',trajectory:'Seasonal peak-fare surges + FX impact for international travel',nonUniform:'Peak-season airfare/hotel spikes are non-uniform; Phase 2 adds book-ahead alerts.',goldEligible:false,fxExposed:true,electronics:false},
+ deposit:{label:'Flat Rent Deposit / Relocation',rate:6,band:'5% to 8% / yr',trajectory:'Annual lease-renewal step-ups',nonUniform:'Rent escalations step up annually at renewal windows.',goldEligible:false,fxExposed:false,electronics:false},
+ custom:{label:'Other Goal (Custom)',rate:5,band:'3% to 7% / yr',trajectory:'Assumed steady annual adjustment; verify with a fresh quote before payment',nonUniform:'Confirm with an actual vendor quote before final payment.',goldEligible:false,fxExposed:false,electronics:false}
+}
+
+function detectCategory(name){
+ const t=String(name||'').toLowerCase()
+ if(/bike|scooter|scooty|enfield|activa|pulsar|apache|duke|hunter|motorcycle|two.?wheeler/.test(t))return 'bike'
+ if(/iphone|samsung|pixel|phone|smartphone|macbook|laptop|ipad|tablet|ps5|playstation|tv|monitor/.test(t))return /latest|new|next|pro max 202|upcoming/.test(t)?'electronics_latest':'electronics_same'
+ if(/camera|sony|canon|nikon|fujifilm|lens|gopro|drone/.test(t))return 'camera'
+ if(/wedding|shaadi|gold|jewel|ring|necklace|bangle|mangalsutra/.test(t))return 'wedding_gold'
+ if(/course|certif|mba|cfa|gmat|gre|tuition|degree|bootcamp|masters|college/.test(t))return 'education'
+ if(/trip|travel|vietnam|bali|europe|thailand|goa|ladakh|flight|vacation|honeymoon/.test(t))return 'travel'
+ if(/flat|rent|deposit|house|pg|move|relocat|brokerage/.test(t))return 'deposit'
+ return 'custom'
+}
+
+function parseProductUrl(raw){
+ const u=String(raw||'').trim()
+ if(!/^https?:\/\//i.test(u))return {ok:false,error:'Enter a valid https:// product link (Amazon, Flipkart, BikeWale, etc.).'}
+ const l=u.toLowerCase()
+ const isSupported=/amazon\.|amzn\.|flipkart\.|bikewale\.|bikedekho\.|croma\.|reliancedigital\.|apple\.com/.test(l)
+ if(!isSupported)return {ok:false,error:'Beta URL parser recognizes Amazon, Flipkart, BikeWale, Croma, or Apple links. Enter details manually below.'}
+ if(/iphone|apple|16-pro|16|smartphone/.test(l))return {ok:true,source:/flipkart/.test(l)?'Flipkart (Beta Sim)':'Amazon.in (Beta Sim)',item:'iPhone 16 (128GB)',quote:79900,category:'electronics_same',growth:-10,note:'Detected flagship phone listing. Same-model prices typically drop ~10%/yr (front-loaded around festive sales & next-gen launch). Switch to "Latest model" if you plan to buy the newest release instead.'}
+ if(/sony|camera|zv-e10|alpha|canon/.test(l))return {ok:true,source:/flipkart/.test(l)?'Flipkart (Beta Sim)':'Amazon.in (Beta Sim)',item:'Sony ZV-E10 Camera Kit',quote:80000,category:'camera',growth:4,note:'Detected creator camera kit. Historical gear pricing averages +4%/yr with USD/INR import sensitivity.'}
+ if(/macbook|laptop|thinkpad|asus|dell/.test(l))return {ok:true,source:/flipkart/.test(l)?'Flipkart (Beta Sim)':'Amazon.in (Beta Sim)',item:'MacBook Air M4',quote:99900,category:'electronics_same',growth:-8,note:'Detected laptop listing. Current-gen SKU prices typically soften ~8%/yr before next refresh.'}
+ if(/bike|hunter|enfield|pulsar|apache|activa|bikewale|bikedekho/.test(l))return {ok:true,source:/bikewale|bikedekho/.test(l)?'BikeWale (Beta Sim)':'Auto Listing (Beta Sim)',item:'Bike (On-Road Quote)',quote:120000,category:'bike',growth:5,note:'Detected two-wheeler listing. OEM on-road prices rise ~5%/yr (4%–7% band). Confirm RTO & insurance are included.'}
+ return {ok:true,source:/flipkart/.test(l)?'Flipkart (Beta Sim)':'Amazon.in (Beta Sim)',item:'Online Product Goal',quote:65000,category:'custom',growth:5,note:'Parsed draft from product URL (offline simulation). Verify exact on-checkout price and category rate below.'}
+}
+
+const round=x=>Math.floor(x+0.50000001)
+const split=(v,w)=>{const debt=round(v*w/100);return {cash:v-debt,debt,equity:0}}
+const splitMulti=(v,dw,ew=0,gw=0)=>{
+ const debt=round(v*dw/100),equity=round(v*ew/100),gold=round(v*gw/100)
+ return {cash:v-debt-equity-gold,debt,equity,gold}
+}
+const sum=b=>b.cash+b.debt+(b.equity||0)+(b.gold||0)
+
+function target(g){
+ if(g.future)return g.quote*100
+ return round(g.quote*100*(1+g.growth/100)**(g.n/12))
+}
+
+function shockCushionBps(dw=0,ew=0,gw=0){
+ return Math.round(dw*2+ew*6+gw*4)
+}
+
+const unit=10n**32n
+function decimal(a,d=1n){
+ const scale=10n**BigInt(Math.max(0,String(a/d).length-28))*d
+ const q=a/scale,r=2n*(a%scale)
+ return (q+(r>scale||r===scale&&q%2n?1n:0n))*(scale/d)
+}
+function pendingValue(x,y){return Number((decimal(x+y)+unit/2n)/unit)}
+
+function run(g,w,o={}){
+ const n=g.n,ev=o.event||'base',rows=[]
+ let b=split(g.initial*100,w),flow=w,rate=70,ac=0n,ad=0n,t=target(g),pay=g.cap*100
+ if(o.stress)b.debt=round(b.debt*.98)
+ for(let i=1;i<=n;i++){
+  ac=decimal(ac+decimal(BigInt(b.cash*30)*unit,12000n))
+  ad=decimal(ad+decimal(BigInt(b.debt*rate)*unit,12000n))
+  if(i%12===0){
+   const credit=pendingValue(ad,0n)
+   b.cash+=pendingValue(ac,0n)
+   if(!b.debt)b.cash+=credit;else b.debt+=credit
+   ac=ad=0n
+  }
+  let paid=o.entries?.[i]??pay
+  if((i===n&&g.timing==='before')||(ev==='job'&&i>=13&&(i<=14||o.resume===false)))paid=0
+  const inc=split(paid,flow)
+  b.cash+=inc.cash;b.debt+=inc.debt
+  if(i===6&&ev==='rate')rate=65
+  if(i===12&&ev==='price')t=13860000
+  if(i===12&&ev==='raise'&&o.income!==false)pay=400000
+  if(i===12&&ev==='job'&&o.pause!==false)pay=0
+  if(i===14&&ev==='job'&&o.resume!==false)pay=g.cap*100
+  if(i===23&&ev==='debt_loss')b.debt=round(b.debt*.95)
+  const before={...b},left=(o.schedule??n)-i,desired=left===12?Math.min(w,60):left===6?0:null
+  if(desired!==null&&!o.static){
+   if(o['mix'+i]!==false)b=split(sum(b),desired)
+   if(o['flow'+i]!==false)flow=desired
+  }
+  rows.push({before,after:{...b},paid,pending:pendingValue(ac,ad),next:split(i<n&&!(i===n-1&&g.timing==='before')?pay:0,flow),t})
+ }
+ return {final:sum(b),target:t,gap:Math.max(0,t-sum(b)),rows}
+}
+
+function choose(g){
+ if(!Number.isInteger(g.n)||g.n<6||g.n>36||!g.quote||![g.initial,g.limit,g.cap,g.quote].every(x=>Number.isInteger(x)&&x>=0&&x<=1e8)||!Number.isInteger(g.growth)||g.growth<-15||g.growth>30){
+  throw Error('Check amounts, annual price trend (-15% to +30%) and duration (6–36 months).')
+ }
+ if(g.timing==='before'){
+  const original=choose({...g,timing:'after'})
+  return {...original,...run(g,original.w),stress:run(g,original.w,{stress:true}).final}
+ }
+ let best
+ for(let w=0;w<=(g.limit===0||g.stable===false||g.n<=6?0:g.n<=12?60:80);w+=5){
+  const loss=round(split(g.initial*100,w).debt*.02)
+  if(loss>g.limit*100)continue
+  const p={...run(g,w),w,loss,stress:run(g,w,{stress:true}).final}
+  if(p.stress>=p.target)return p
+  if(!best||p.final>best.final)best=p
+ }
+ return best
+}
+
+function policyTier(g,p){
+ const cat=CATEGORIES[g.category||'bike']||CATEGORIES.custom
+ const eqEligible=Boolean(g.confirmed&&g.stable&&g.n>=24&&(g.extend||g.limit>=2000))
+ const goldEligible=Boolean(g.confirmed&&g.stable&&g.n>=12&&cat.goldEligible&&g.limit>=800)
+ const useEq=Boolean(eqEligible&&g.allowEquity)
+ const useGold=Boolean(goldEligible&&g.allowGold)
+ const eqW=useEq?Math.min(30,g.limit>=4000?30:20):0
+ const goldW=useGold?20:0
+ const debtW=Math.max(0,Math.min(p.w,100-eqW-goldW-(g.n<=6?100:20)))
+ const cashW=100-debtW-eqW-goldW
+ return {
+  eqEligible,goldEligible,useEq,useGold,
+  weights:{cash:cashW,debt:debtW,equity:eqW,gold:goldW},
+  cushionBps:shockCushionBps(debtW,eqW,goldW),
+  tierName:useEq?'Growth-Guarded (Savings + Debt + Capped Equity)':useGold?'Liability-Hedged (Savings + Debt + Goal-Matched Gold)':p.w>0?'Protected Glide (Savings + Short-Duration Debt)':'Capital-Safe (100% Savings)'
+ }
+}
+
+function runExpandedPolicy(g,weights,o={}){
+ const n=g.n,ev=o.event||'base',profitLock=o.profitLock!==false,glide=o.glide!==false
+ let b=splitMulti(g.initial*100,weights.debt,weights.equity,weights.gold)
+ let cur={...weights},t=target(g),pay=g.cap*100
+ let ac=0n,ad=0n,ae=0n,ag=0n,eqRate=110n,profitLockedMonth=null,directDipLoss=0
+ const rows=[]
+ for(let i=1;i<=n;i++){
+  ac=decimal(ac+decimal(BigInt(b.cash)*30n*unit,12000n))
+  ad=decimal(ad+decimal(BigInt(b.debt)*70n*unit,12000n))
+  ae=decimal(ae+decimal(BigInt(b.equity)*eqRate*unit,12000n))
+  ag=decimal(ag+decimal(BigInt(b.gold)*80n*unit,12000n))
+  if(i%12===0){
+   const crC=pendingValue(ac,0n),crD=pendingValue(ad,0n),crE=pendingValue(ae,0n),crG=pendingValue(ag,0n)
+   b.cash+=crC
+   if(!b.debt&&!cur.debt)b.cash+=crD;else b.debt+=crD
+   if(!b.equity&&!cur.equity)b.cash+=crE;else b.equity+=crE
+   if(!b.gold&&!cur.gold)b.cash+=crG;else b.gold+=crG
+   ac=ad=ae=ag=0n
+  }
+  const paid=(i===n&&g.timing==='before')?0:(o.entries?.[i]??pay)
+  const inc=splitMulti(paid,cur.debt,cur.equity,cur.gold)
+  b.cash+=inc.cash;b.debt+=inc.debt;b.equity+=inc.equity;b.gold+=inc.gold
+  const triggers=[]
+  if(i===12&&ev==='rally'&&b.equity>0){
+   const gain=round(b.equity*0.25)
+   b.equity+=gain
+   triggers.push('equity_rally_25')
+   const tot=sum(b)
+   if(profitLock&&tot>=round(t*0.60)){
+    cur.equity=0;cur.debt=Math.min(cur.debt,50);cur.cash=100-cur.debt-cur.gold
+    b=splitMulti(tot,cur.debt,0,cur.gold)
+    profitLockedMonth=i
+    triggers.push('profit_lock_triggered')
+   }
+  }
+  if(i===18&&ev==='dip'&&b.equity>0){
+   const loss=round(b.equity*0.15)
+   b.equity-=loss;directDipLoss=loss;eqRate=0n
+   triggers.push('equity_dip_15')
+  }
+  const left=n-i
+  if(glide&&left===12){
+   cur.equity=Math.min(cur.equity,10);cur.debt=Math.min(cur.debt,50);cur.gold=Math.min(cur.gold,15);cur.cash=100-cur.debt-cur.equity-cur.gold
+   b=splitMulti(sum(b),cur.debt,cur.equity,cur.gold)
+   triggers.push('glide_t12')
+  }else if(glide&&left===6){
+   cur={cash:100,debt:0,equity:0,gold:0}
+   b=splitMulti(sum(b),0,0,0)
+   triggers.push('glide_t6_safe')
+  }
+  rows.push({month:i,after:{...b},total:sum(b),pending:pendingValue(ac+ad,ae+ag),triggers,t,cushionBps:shockCushionBps(cur.debt,cur.equity,cur.gold)})
+ }
+ return {final:sum(b),target:t,gap:Math.max(0,t-sum(b)),profitLockedMonth,directDipLoss,rows}
+}
+
+function irregularRecovery(cap,paidRupees,remainingMonths){
+ const shortfall=Math.max(0,cap-paidRupees)
+ if(!shortfall||remainingMonths<=0)return {shortfall:0,months3:0,extra3:0,monthly3:cap,extraAll:0,monthlyAll:cap}
+ const m3=Math.min(3,remainingMonths)
+ const extra3=round(shortfall/m3),extraAll=round(shortfall/remainingMonths)
+ return {shortfall,months3:m3,extra3,monthly3:cap+extra3,extraAll,monthlyAll:cap+extraAll}
+}
+
+function computeMilestones(g,a,entries){
+ const settledDeposits=Object.values(entries||{}).reduce((x,y)=>x+y,0)
+ const clearedNow=g.initial*100+settledDeposits
+ const pct=a.target>0?Math.min(100,Math.floor(clearedNow*100/a.target)):0
+ const marks=[
+  {pct:25,title:'25% Cleared',unlock:'Habit Base Set'},
+  {pct:50,title:'50% Cleared',unlock:'Mid-Point Price Re-Check'},
+  {pct:75,title:'75% Cleared',unlock:'Glide-Path Safety Lock'},
+  {pct:90,title:'90% Cleared',unlock:'Payment-Day Settlement Check'},
+  {pct:100,title:'100% Ready',unlock:'Ready-to-Pay Earmark'}
+ ]
+ const recordedKeys=Object.keys(entries||{}).map(Number).sort((x,y)=>x-y)
+ let streak=0,irregularCount=0
+ for(const m of recordedKeys){
+  if(entries[m]>=g.cap*100)streak++
+  else{irregularCount++;streak=0}
+ }
+ return {clearedNow,pct,marks:marks.map(x=>({...x,reached:pct>=x.pct})),streak,irregularCount,recordedCount:recordedKeys.length}
+}
+
+const branches=['base','dip','rally','rate','raise','job','price','fx','debt_loss','flex_equity']
+const keyFor=(branch,scope)=>branch==='base'?scope:branch+'.'+scope
+function scoped(choices,branch){
+ const prefix=branch==='base'?'':branch+'.'
+ return Object.fromEntries(Object.entries(choices).filter(([k])=>k.startsWith(prefix)&&!k.slice(prefix.length).includes('.')).map(([k,v])=>[k.slice(prefix.length),v]))
+}
+function validScope(g,b,k){
+ if(!branches.includes(b))return false
+ return (b==='base'&&k==='alternative'&&g.flex&&g.quote>1)||['mix','flow'].some(t=>[g.n-12,g.n-6].some(m=>m>0&&k===t+m))||
+ (b==='raise'&&k==='income')||(b==='job'&&['pause','resume'].includes(k))||(b==='price'&&k==='price')||(b==='flex_equity'&&k==='profit_lock')
+}
+function resolve(s,p,yes,now){
+ const seen=s.log.find(v=>v.id===p.id)
+ if(seen){if(seen.yes!==yes||JSON.stringify(seen.p)!==JSON.stringify(p))throw Error('Conflicting decision');return s}
+ if(!Number.isFinite(now)||!Number.isFinite(p.until)||typeof yes!=='boolean'||p.version!==s.version||now>=p.until||JSON.stringify(p)!==JSON.stringify(s.pending))throw Error('Preview changed or expired. Open a new review.')
+ const next={...s,version:s.version+1,pending:null,log:[{id:p.id,p,yes,now},...s.log]}
+ const branch=p.branch||'base',k=keyFor(branch,p.scope)
+ if(!validScope(s.g||demo,branch,p.scope)||p.value!==true||s.choices[k]===true)throw Error('Invalid or already approved scope')
+ next.choices={...s.choices,[k]:yes}
+ const schedule=/^(flow|mix)([0-9]+)$/.exec(p.scope)
+ if(schedule&&(s.choices[k]??true)!==yes)
+  for(const other of Object.keys(scoped(s.choices,branch))){
+   const later=/^mix([0-9]+)$/.exec(other)
+   if(later&&+later[1]>+schedule[2]&&s.choices[keyFor(branch,other)]) delete next.choices[keyFor(branch,other)]
+  }
+ if(yes&&['income','pause','resume'].includes(p.scope)){
+  for(const x of ['flow12','flow18','mix18'])if(next.choices[keyFor(branch,x)])delete next.choices[keyFor(branch,x)]
+ }
+ return next
+}
+
+if(typeof module!=='undefined')module.exports={demo,CATEGORIES,detectCategory,parseProductUrl,choose,run,policyTier,runExpandedPolicy,shockCushionBps,irregularRecovery,computeMilestones,resolve,split,splitMulti,sum,target,branches,keyFor,scoped,validScope}
+
+const $=id=>document.getElementById(id)
+const money=v=>(v<0?'−':'')+'₹'+(Math.abs(v)/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})
+const moneyShort=v=>{
+ const r=Math.abs(v)/100,sign=v<0?'−':''
+ if(r>=100000)return sign+'₹'+(r/100000).toFixed(r%100000===0?0:2).replace(/\.?0+$/,'')+'L'
+ if(r>=1000)return sign+'₹'+(r/1000).toFixed(r%1000===0?0:1).replace(/\.0$/,'')+'k'
+ return sign+'₹'+Math.round(r)
+}
+const moneyWhole=v=>(v<0?'−':'')+'₹'+Math.round(Math.abs(v)/100).toLocaleString('en-IN')
+const rs=x=>money(x*100)
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+const row=(k,v)=>'<div class="row line"><span>'+k+'</span><b>'+v+'</b></div>'
+const btn=(t,fn,cls='')=>'<button type="button" class="'+cls+'" onclick="'+fn+'">'+t+'</button>'
+const pair=b=>money(b.cash)+' / '+money(b.debt)
+
+const key='nextgoal-v51-local'
+const fresh=()=>({g:{...demo},choices:{},log:[],entries:{},version:1,pending:null,lastMilestonePct:25})
+let s=fresh(),page=1,eventName='base',notice='',token=null,pendingDeposit=null,celebrateBanner='',urlStatus=''
+let setupMode='manual',urlParsedOk=false,setupErrors=[],needsReconfirm=false
+let chatHistory=[]
+
+const TIPS={
+ goalName:{
+  title:'Goal Name',
+  body:'Type what you are actually saving for (e.g., Bike, iPhone 16, Camera, Wedding Gold, Certification). NextGoal AI uses this to suggest a realistic annual price trend and check if gold-hedging or FX exposure applies.',
+  prompt:'How does Goal Name affect my price trend and allocation?'
+ },
+ priceTrend:{
+  title:'AI Price Trend & Trajectory',
+  body:'Real prices move before purchase day—and not always uniformly. Bikes step up ~5%/yr, while an exact electronics model often drops ~10%/yr in months 6–14 before flattening. You can always override our AI suggestion.',
+  prompt:'Why do some products go down in price and is price change uniform?'
+ },
+ urlBeta:{
+  title:'Product URL Quick-Fill (Beta)',
+  body:'Paste an Amazon, Flipkart, or dealer link to auto-draft today’s price and category. In production this connects to price-history APIs; in this offline V5.1 simulation it parses sample links and never saves without your confirmation.',
+  prompt:'How does the Beta Amazon and Flipkart URL price analyzer work?'
+ },
+ paymentTiming:{
+  title:'Final Month Payment Timing',
+  body:'Mutual fund and bank transfers take 1–2 working days to settle. Choose "After" if your last monthly deposit clears before you pay the seller, or "Before" if you must pay earlier (giving you 1 fewer deposit).',
+  prompt:'Explain the difference between paying before vs after my last monthly deposit.'
+ },
+ dipLimit:{
+  title:'Max Temporary Dip I Can Handle',
+  body:'The largest short-term rupee drop you can comfortably absorb on your starting money without panicking. Set ₹0 for 100% savings, ₹800 for a low-risk debt glide path, or ₹2,000+ (with ≥24m) to unlock capped equity.',
+  prompt:'What should I put for Max Temporary Dip I Can Handle?'
+ },
+ clearedCash:{
+  title:'Assigned Cleared Cash',
+  body:'Only enter money that is already settled and strictly reserved for this goal. Never mix in your emergency fund or locked investments—NextGoal separates cleared cash from pending interest so you are never caught short.',
+  prompt:'Why does NextGoal separate cleared cash from pending interest?'
+ },
+ policyTier:{
+  title:'Expanded Allocation Policy',
+  body:'NextGoal keeps locked short deadlines in Savings + Short-Duration Debt (0% equity). Only goals ≥24 months with a flexible deadline or ≥₹2,000 dip limit can opt into Capped Equity (20–30%) with an automatic early-rally profit lock.',
+  prompt:'Why is equity 0% by default for Aarav and when does NextGoal unlock equity or gold?'
+ },
+ shockCushion:{
+  title:'Dynamic Volatility-Scaled Shock Cushion',
+  body:'An optional safety margin shown above your target line (0% for savings, 2% for debt, 4% for gold, 6% for equity) that shrinks to 0% as you glide into cash. It warns you about shock room without inflating the actual item price.',
+  prompt:'How does the dynamic shock cushion work?'
+ },
+ canChange:{
+  title:'What Can Change?',
+  body:'Tell NextGoal which levers are flexible if your plan falls short: buying a lower-priced option, adjusting your monthly saving limit, or moving the purchase date. Locked levers stay untouched unless you unlock them.',
+  prompt:'What happens if I lock all three constraints and my goal is still short?'
+ }
+}
+
+function tip(k){
+ const t=TIPS[k]
+ if(!t)return ''
+ return `<span class="tip-wrap" onclick="event.stopPropagation();toggleTip(this)"><button type="button" class="tip-btn" aria-label="Explain ${esc(t.title)}">?</button><span class="tip-pop"><b>${esc(t.title)}</b><br>${esc(t.body)}<br><button type="button" class="ask-ai-btn" onclick="event.stopPropagation();askFromTip('${k}')">Ask AI →</button></span></span>`
+}
+function toggleTip(el){
+ const was=el.classList.contains('open')
+ document.querySelectorAll('.tip-wrap.open').forEach(x=>x.classList.remove('open'))
+ if(!was)el.classList.add('open')
+}
+document.addEventListener('click',()=>document.querySelectorAll('.tip-wrap.open').forEach(x=>x.classList.remove('open')))
+
+function restore(raw){
+ if(!raw)return fresh()
+ const v=JSON.parse(raw),g=v.g
+ if(!g||!g.confirmed||g.staged||!g.allIn||!Number.isSafeInteger(v.version)||v.version<1||!Array.isArray(v.log)||!v.entries||!v.choices||
+ Object.keys(g).length!==Object.keys(demo).length||Object.keys(demo).some(k=>typeof demo[k]!==typeof g[k])||
+ !['before','after'].includes(g.timing)||!g.item.trim()||g.item.length>80||!/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(g.date)||dateAt(g,0)!==g.date||
+ [g.locked,g.other,g.available].some(x=>!Number.isInteger(x)||x<0||x>1e8)||(g.existing&&g.initial>g.available))throw Error()
+ choose(g)
+ for(const [k,x] of Object.entries(v.entries))if(!/^[1-9][0-9]?$/.test(k)||+k>g.n-(g.timing==='before')||!Number.isInteger(x)||x%100||x<0||x>g.cap*300)throw Error()
+ for(const [k,x] of Object.entries(v.choices)){
+  const [b,scope]=k.includes('.')?k.split('.'):['base',k]
+  if(typeof x!=='boolean'||!validScope(g,b,scope)||keyFor(b,scope)!==k)throw Error()
+ }
+ if(v.log.some(x=>!Number.isFinite(x.now)||Math.abs(x.now)>8.64e15||(!x.text&&(!x.p||!Number.isSafeInteger(x.p.version)))))throw Error()
+ return v
+}
+function loadState(raw){
+ try{return restore(raw)}catch{notice='Invalid local data. Opened a fresh V5.1 example without applying any decisions.';return fresh()}
+}
+window.addEventListener('storage',e=>{if(e.key===key||e.key===null){notice='Storage changed. Review the refreshed plan.';s=loadState(e.newValue);go(1)}})
+let memoryOnly=false
+try{s=loadState(localStorage.getItem(key))}catch{memoryOnly=true}
+function save(){try{localStorage.setItem(key,JSON.stringify(s));memoryOnly=false}catch{memoryOnly=true}}
+function resetDemo(){if(confirm('Replace this V5.1 simulation and clear its local history?')){s=fresh();save();eventName='base';pendingDeposit=null;celebrateBanner='';urlStatus='';urlParsedOk=false;setupErrors=[];needsReconfirm=false;draftGoal=null;chatHistory=[];go(1)}}
+
+function dateAt(g,n=g.n){
+ let d=new Date(g.date+'T00:00:00Z'),day=d.getUTCDate()
+ d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+n)
+ d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()))
+ return d.toISOString().slice(0,10)
+}
+const sample=g=>['item','future','allIn','staged','stable','quote','initial','cap','n','growth','limit','timing','allowEquity','allowGold'].every(k=>g[k]===demo[k])&&g.confirmed&&!Object.keys(s.entries).length
+
+function go(i){
+ if(i===0){draftGoal={...s.g};setupErrors=[];needsReconfirm=false}
+ page=i;token=null;render();window.scrollTo(0,0)
+}
+
+function triggerConfetti(){
+ const host=$('confetti')
+ if(!host)return
+ host.innerHTML=''
+ const colors=['#007c66','#16c9ac','#f59e0b','#546de5','#10b981','#fb7185']
+ for(let i=0;i<36;i++){
+  const el=document.createElement('div')
+  el.className='confetti-piece'
+  el.style.left=(Math.random()*98)+'%'
+  el.style.background=colors[i%colors.length]
+  el.style.animationDelay=(Math.random()*0.45)+'s'
+  el.style.transform='rotate('+(Math.random()*360)+'deg)'
+  host.appendChild(el)
+ }
+ setTimeout(()=>{if(host)host.innerHTML=''},2800)
+}
+
+function render(){
+ const g=s.g,p=choose(g)
+ const tier=policyTier(g,p)
+ const a=(tier.useEq||tier.useGold)?runExpandedPolicy(g,tier.weights,{entries:s.entries}):run(g,p.w,{entries:s.entries,...scoped(s.choices,'base')})
+ $('nav').innerHTML=['1. Goal Setup','2. Dashboard','3. Compare','4. Review'].map((t,i)=>'<button type="button" class="'+(page===i?'active':'')+'" onclick="go('+i+')">'+t+'</button>').join('')
+ $('toast').textContent=(memoryOnly?'Session only. Storage is unavailable. ':'')+notice;notice=''
+ $('app').innerHTML=[setup,dashboard,compare,review][page](g,p,a,tier)
+ renderCopilot(g,p,a,tier)
+}
+
+// --- Screen 0: Goal Setup ---
+let draftGoal=null
+function getDraft(){if(!draftGoal)draftGoal={...s.g};return draftGoal}
+
+function setSetupMode(mode){
+ setupMode=mode
+ if(mode==='manual')urlStatus=''
+ render()
+}
+
+function setup(g){
+ const d=draftGoal||g
+ draftGoal={...d}
+ const detected=detectCategory(d.item)
+ const cat=CATEGORIES[d.category]||CATEGORIES[detected]||CATEGORIES.custom
+ const depCount=d.n-(d.timing==='before'?1:0)
+ const quickTotal=d.initial+d.cap*depCount
+ const safeGrowth=Number.isInteger(d.growth)?Math.max(-15,Math.min(30,d.growth)):5
+ let pPreview={w:0}
+ try{pPreview=choose({...d,growth:safeGrowth,n:Math.max(6,Math.min(36,d.n||24)),quote:Math.max(1,d.quote||1),initial:Math.max(0,d.initial||0),cap:Math.max(0,d.cap||0),limit:Math.max(0,d.limit||0)})}catch{}
+ const tierPreview=policyTier({...d,confirmed:true},pPreview)
+
+ const catOptions=Object.entries(CATEGORIES).map(([k,v])=>{
+  const isRec=k===detected
+  return `<option value="${k}" ${d.category===k?'selected':''}>${esc(v.label)} (${v.rate>0?'+':''}${v.rate}%/yr)${isRec?' ★ Recommended':''}</option>`
+ }).join('')
+
+ const showDetailsForm=setupMode==='manual'||urlParsedOk
+ const confirmCls=setupErrors.some(x=>x.includes('Confirmation'))?'confirm-box err':needsReconfirm&&!d.confirmed?'confirm-box needs':'confirm-box'
+
+ return `<h1>Set Up Your Goal</h1>
+ <p style="margin-bottom:10px"><small>Choose <b>one</b> way to enter your goal — you do not need both:</small></p>
+ <div class="mode-switch" role="tablist" aria-label="Goal input method">
+  <button type="button" class="mode-card ${setupMode==='url'?'on':''}" onclick="setSetupMode('url')">
+   <b>🔗 Paste a Product URL <span class="beta-badge">Beta</span></b>
+   <small>Drop an Amazon, Flipkart, or BikeWale link to auto-fill price &amp; trend.</small>
+  </button>
+  <button type="button" class="mode-card ${setupMode==='manual'?'on':''}" onclick="setSetupMode('manual')">
+   <b>✏️ Don’t have a URL? Manually set the details</b>
+   <small>Type your goal name, price, and timeline directly (bikes, deposits, trips, weddings).</small>
+  </button>
+ </div>
+
+ ${setupMode==='url'?`<div class="url-bar">
+  <div class="row"><strong>Enter Product URL (Amazon / Flipkart / BikeWale)</strong><span class="beta-badge">Beta · Offline Sim</span> ${tip('urlBeta')}</div>
+  <small>Paste a link and NextGoal AI will draft today’s price, detect the category, and estimate whether its price rises or falls.</small>
+  <div class="url-row">
+   <input id="urlInput" type="url" placeholder="https://www.amazon.in/dp/apple-iphone-16-128gb ...">
+   <button type="button" class="primary" onclick="applyProductUrl()">Analyze URL</button>
+  </div>
+  <div class="presets" style="margin-top:8px">
+   <small style="align-self:center;margin-right:4px">Try a sample link:</small>
+   <button type="button" class="ghost" onclick="trySampleUrl('https://www.amazon.in/dp/apple-iphone-16-128gb')">Amazon · iPhone 16 (−10%/yr)</button>
+   <button type="button" class="ghost" onclick="trySampleUrl('https://www.flipkart.com/sony-zv-e10-camera-kit')">Flipkart · Sony Camera (+4%/yr)</button>
+   <button type="button" class="ghost" onclick="trySampleUrl('https://www.bikewale.com/royal-enfield-bike-on-road')">BikeWale · Bike (+5%/yr)</button>
+  </div>
+  ${urlStatus?`<div class="info-box" style="margin-bottom:8px">${urlStatus}</div>`:''}
+  <div style="margin-top:10px"><button type="button" class="link" onclick="setSetupMode('manual')">Don’t have a URL? Manually set the details →</button></div>
+ </div>`:''}
+
+ ${showDetailsForm?`<form novalidate onsubmit="commit(event)">
+  ${setupErrors.length?`<div id="setupError" class="err-box" role="alert">Please complete these required items before saving:<ul style="margin:6px 0 0 18px;padding:0">${setupErrors.map(e=>'<li>'+esc(e)+'</li>').join('')}</ul></div>`:'<div id="setupError"></div>'}
+
+  <section>
+   <div class="row"><h2 style="margin:0">1. Goal Details</h2>${setupMode==='url'?'<span class="pill rec">Drafted from URL — Review &amp; Edit Below</span>':''}</div>
+   <label style="margin-top:10px">Starting point
+    <select id="existing" onchange="syncDraft('existing',this.value==='old');render()">
+     <option value="new" ${!d.existing?'selected':''}>Start a fresh goal</option>
+     <option value="old" ${d.existing?'selected':''}>Check my existing plan / savings</option>
+    </select>
+   </label>
+   <div class="grid">
+    <label>Goal Name <span class="req">*</span> ${tip('goalName')}
+     <input required id="item" type="text" maxlength="80" value="${esc(d.item)}" oninput="onGoalNameInput(this.value)">
+    </label>
+    <label>Today’s Price (₹) <span class="req">*</span>
+     <input required id="quote" type="number" min="1" max="100000000" value="${d.quote}" oninput="syncDraft('quote',this.valueAsNumber)">
+    </label>
+    <label>Quote &amp; Start Date <span class="req">*</span>
+     <input required id="date" type="date" min="2000-01-01" max="2099-12-31" value="${esc(d.date)}" oninput="syncDraft('date',this.value,true)">
+    </label>
+    <label>Months Until Payment (6–36) <span class="req">*</span>
+     <input required id="n" type="number" min="6" max="36" value="${d.n}" oninput="syncDraft('n',this.valueAsNumber,true)">
+    </label>
+   </div>
+
+   <div class="info-box">
+    <div class="row">
+     <span><b>AI Price Trend &amp; Category</b> ${tip('priceTrend')}</span>
+     <span class="pill rec">AI Recommended: ${CATEGORIES[detected].rate>0?'+':''}${CATEGORIES[detected].rate}% / yr (${CATEGORIES[detected].band})</span>
+    </div>
+    <div class="grid" style="margin:8px 0 6px">
+     <label>Category (AI marks ★ Recommended)
+      <select id="category" onchange="onCategoryChange(this.value)">${catOptions}</select>
+     </label>
+     <label>Annual Price Change % (−15% to +30%) <span class="req">*</span>
+      <input required id="growth" type="number" min="-15" max="30" value="${d.growth}" oninput="syncDraft('growth',this.valueAsNumber)">
+     </label>
+    </div>
+    ${cat.electronics?`<div class="presets"><small style="align-self:center">Electronics mode:</small>
+     <button type="button" class="${d.category==='electronics_same'?'on':''}" onclick="onCategoryChange('electronics_same')">Exact Same Model (−10%/yr)</button>
+     <button type="button" class="${d.category==='electronics_latest'?'on':''}" onclick="onCategoryChange('electronics_latest')">Latest Model at Buy Date (+3%/yr)</button>
+    </div>`:''}
+    <small><b>Trajectory:</b> ${esc(cat.trajectory)}. <i>${esc(cat.nonUniform)}</i></small>
+   </div>
+
+   <label>Final Month Payment Timing <span class="req">*</span> ${tip('paymentTiming')}
+    <select id="timing" onchange="syncDraft('timing',this.value,true);render()">
+     <option value="after" ${d.timing==='after'?'selected':''}>After my last monthly deposit clears (${d.n} deposits)</option>
+     <option value="before" ${d.timing==='before'?'selected':''}>Before my last monthly deposit clears (${Math.max(0,d.n-1)} deposits)</option>
+    </select>
+   </label>
+
+   <div class="seg-group">
+    <div class="seg-label">Price Type</div>
+    <div class="seg">
+     <button type="button" class="${!d.future?'on':''}" onclick="syncDraft('future',false);render()">Today’s price (auto-adjust)</button>
+     <button type="button" class="${d.future?'on':''}" onclick="syncDraft('future',true);render()">Already future price (no extra rise)</button>
+    </div>
+   </div>
+   <div class="seg-group">
+    <div class="seg-label">Mandatory Charges (RTO, taxes, insurance, fees)</div>
+    <div class="seg">
+     <button type="button" class="${d.allIn?'on':''}" onclick="syncDraft('allIn',true);render()">All-in (mandatory charges included)</button>
+     <button type="button" class="${!d.allIn?'on':''}" onclick="syncDraft('allIn',false);render()">Extra charges still pending</button>
+    </div>
+   </div>
+   <div class="seg-group">
+    <div class="seg-label">Payment Schedule</div>
+    <div class="seg">
+     <button type="button" class="${!d.staged?'on':''}" onclick="syncDraft('staged',false);render()">Single payment at deadline</button>
+     <button type="button" class="${d.staged?'on':''}" onclick="syncDraft('staged',true);render()">Needs earlier advance / instalment</button>
+    </div>
+   </div>
+  </section>
+
+  <section>
+   <h2>2. Your Saving Plan</h2>
+   <div class="grid">
+    <label>Assigned Cleared Cash Now (₹) <span class="req">*</span> ${tip('clearedCash')}
+     <input required id="initial" type="number" min="0" max="100000000" value="${d.initial}" oninput="syncDraft('initial',this.valueAsNumber,true)">
+    </label>
+    <label>Monthly Saving Limit (₹) <span class="req">*</span>
+     <input required id="cap" type="number" min="0" max="100000000" value="${d.cap}" oninput="syncDraft('cap',this.valueAsNumber,true)">
+    </label>
+   </div>
+   <label>Max Temporary Dip I Can Handle (₹) <span class="req">*</span> ${tip('dipLimit')}
+    <input required id="limit" type="number" min="0" max="100000000" value="${d.limit}" oninput="syncDraft('limit',this.valueAsNumber,true)">
+   </label>
+   <div class="presets">
+    <button type="button" class="${d.limit===0?'on':''}" onclick="setDipPreset(0)">Zero (₹0 · 100% Safe)</button>
+    <button type="button" class="${d.limit===800?'on':''}" onclick="setDipPreset(800)">Low (₹800 · Bike Default)</button>
+    <button type="button" class="${d.limit===2500?'on':''}" onclick="setDipPreset(2500)">Moderate (₹2,500)</button>
+    <button type="button" class="${d.limit===5000?'on':''}" onclick="setDipPreset(5000)">Higher (₹5,000)</button>
+   </div>
+
+   <div id="holdings" ${d.existing?'':'hidden'}>
+    <small>Enter only settled cash assigned above. Keep emergency funds separate.</small>
+    <div class="grid">
+     <label>Total Cleared Cash Available (₹) <span class="req">*</span><input id="available" type="number" min="0" max="100000000" value="${d.available}" oninput="syncDraft('available',this.valueAsNumber,true)"></label>
+     <label>Unsettled or Locked (₹)<input id="locked" type="number" min="0" max="100000000" value="${d.locked}" oninput="syncDraft('locked',this.valueAsNumber)"></label>
+     <label>Unrelated Investments (₹)<input id="other" type="number" min="0" max="100000000" value="${d.other}" oninput="syncDraft('other',this.valueAsNumber)"></label>
+    </div>
+   </div>
+
+   <label><input type="checkbox" id="stable" ${d.stable?'checked':''} onchange="syncDraft('stable',this.checked);render()"> My monthly income is steady (uncheck for irregular income — NextGoal keeps your money 100% in safe savings).</label>
+
+   <div class="info-box" style="margin-top:12px">
+    <div class="row"><b>Allocation Policy Tier</b> ${tip('policyTier')} <span class="pill purple">${esc(tierPreview.tierName)}</span></div>
+    <small style="display:block;margin-top:4px">Default for locked 6–24m goals is Savings + Short-Duration Debt (0% equity).
+    ${tierPreview.eqEligible?' Your flexible deadline or ≥₹2,000 dip limit unlocks optional Capped Large-Cap Equity (20–30%) with early-rally profit lock.':' Unlock flexible deadline OR set Max Dip ≥ ₹2,000 with ≥24 months to enable optional Capped Equity.'}
+    ${tierPreview.goldEligible?' Wedding/Jewellery category also unlocks Goal-Matched Gold (20%).':''}</small>
+    ${tierPreview.eqEligible?`<label style="margin-top:6px"><input type="checkbox" id="allowEquity" ${d.allowEquity?'checked':''} onchange="syncDraft('allowEquity',this.checked);render()"> Opt in to Capped Large-Cap Equity (20–30%, auto-exits 6m before deadline &amp; locks rally gains)</label>`:''}
+    ${tierPreview.goldEligible?`<label style="margin-top:4px"><input type="checkbox" id="allowGold" ${d.allowGold?'checked':''} onchange="syncDraft('allowGold',this.checked);render()"> Opt in to Goal-Matched Gold Hedge (20%, hedges wedding/jewellery bullion spikes)</label>`:''}
+   </div>
+  </section>
+
+  <section>
+   <h2>3. What Can Change? ${tip('canChange')}</h2>
+   <small>Only unlocked levers appear as suggestions if your plan falls short.</small>
+   <label><input type="checkbox" id="flex" ${d.flex?'checked':''} onchange="syncDraft('flex',this.checked)"> I can consider a cheaper item / model</label>
+   <label><input type="checkbox" id="adjust" ${d.adjust?'checked':''} onchange="syncDraft('adjust',this.checked)"> I can explore a different monthly saving amount</label>
+   <label><input type="checkbox" id="extend" ${d.extend?'checked':''} onchange="syncDraft('extend',this.checked);render()"> I can move the purchase deadline later (also enables optional Capped Equity if ≥24m)</label>
+  </section>
+
+  <section>
+   <div class="${confirmCls}">
+    <div class="row" style="margin-bottom:6px">
+     <b>Required Confirmation Before Saving <span class="req">*</span></b>
+     ${needsReconfirm&&!d.confirmed?'<span class="pill warn">Updated numbers — tick to confirm</span>':d.confirmed?'<span class="pill rec">✓ Ready to save</span>':'<span class="pill red">Required</span>'}
+    </div>
+    <label style="margin:0;color:#142f36"><input type="checkbox" id="confirmed" ${d.confirmed?'checked':''} onchange="syncDraft('confirmed',this.checked);setupErrors=[];render()"> I confirm that my cleared cash, payment timing, and max temporary dip above are accurate, and that essentials and emergency reserves are kept separate.</label>
+   </div>
+   <div class="row" style="margin-top:14px">
+    <div>
+     <h3 style="margin-bottom:4px">Quick Cash Check (Before Returns)</h3>
+     <p id="quick" style="margin:0">Cash set aside + ${depCount} deposits = <b>${rs(quickTotal)}</b></p>
+     <small>Saving a revised setup starts a fresh projection. Price-only edits keep recorded deposits.</small>
+    </div>
+    <button class="primary" type="submit">Save &amp; View Dashboard</button>
+   </div>
+  </section>
+ </form>`:`<section style="text-align:center;padding:28px 20px">
+  <p class="muted" style="margin-bottom:10px">Paste a product link above and click <b>Analyze URL</b> to auto-fill your goal — or skip the link and enter details yourself.</p>
+  <button type="button" class="primary" onclick="setSetupMode('manual')">Don’t have a URL? Manually set the details →</button>
+ </section>`}`
+}
+
+function syncDraft(field,val,reconfirm=false){
+ const d=getDraft()
+ d[field]=val
+ if(reconfirm){d.confirmed=false;needsReconfirm=true}
+ if(!d.extend&&d.limit<2000)d.allowEquity=false
+ const cat=CATEGORIES[d.category]||CATEGORIES.custom
+ if(!cat.goldEligible)d.allowGold=false
+ const q=$('quick')
+ if(q&&Number.isFinite(d.initial)&&Number.isFinite(d.cap)&&Number.isFinite(d.n)){
+  const deps=d.n-(d.timing==='before'?1:0)
+  q.innerHTML='Cash set aside + '+deps+' deposits = <b>'+rs(d.initial+d.cap*deps)+'</b>'
+ }
+}
+function onGoalNameInput(val){
+ const d=getDraft()
+ d.item=val
+ const det=detectCategory(val)
+ if(det!==d.category&&det!=='custom'){
+  d.category=det
+  d.growth=CATEGORIES[det].rate
+  if(!CATEGORIES[det].goldEligible)d.allowGold=false
+  const sel=$('category'),gr=$('growth')
+  if(sel)sel.value=det
+  if(gr)gr.value=d.growth
+ }
+}
+function onCategoryChange(catKey){
+ const d=getDraft()
+ d.category=catKey
+ if(CATEGORIES[catKey])d.growth=CATEGORIES[catKey].rate
+ if(!CATEGORIES[catKey]?.goldEligible)d.allowGold=false
+ render()
+}
+function setDipPreset(val){
+ syncDraft('limit',val,true)
+ render()
+}
+function trySampleUrl(u){
+ const inp=$('urlInput')
+ if(inp)inp.value=u
+ applyProductUrl()
+}
+function applyProductUrl(){
+ const inp=$('urlInput')
+ const parsed=parseProductUrl(inp?inp.value:'')
+ if(!parsed.ok){urlStatus='⚠️ '+esc(parsed.error);render();return}
+ const d=getDraft()
+ d.item=parsed.item;d.quote=parsed.quote;d.category=parsed.category;d.growth=parsed.growth;d.future=false;d.confirmed=false
+ needsReconfirm=true;urlParsedOk=true
+ if(!CATEGORIES[d.category]?.goldEligible)d.allowGold=false
+ urlStatus='✓ <b>Drafted from '+esc(parsed.source)+':</b> '+esc(parsed.item)+' at '+rs(parsed.quote)+' ('+(parsed.growth>0?'+':'')+parsed.growth+'%/yr). '+esc(parsed.note)+' <i>Review the prefilled fields below, tick the Required Confirmation box, and click Save.</i>'
+ pushAiMsg('URL Draft parsed ('+parsed.source+'): '+parsed.item+' at '+rs(parsed.quote)+' with AI recommended trend '+(parsed.growth>0?'+':'')+parsed.growth+'%/yr. '+parsed.note)
+ render()
+}
+
+function commit(e){
+ e.preventDefault()
+ const d={...getDraft()}
+ d.item=($('item')?.value||'').trim()
+ d.quote=$('quote')?.valueAsNumber
+ d.date=$('date')?.value||''
+ d.n=$('n')?.valueAsNumber
+ d.growth=$('growth')?.valueAsNumber
+ d.initial=$('initial')?.valueAsNumber
+ d.cap=$('cap')?.valueAsNumber
+ d.limit=$('limit')?.valueAsNumber
+ if(d.existing){
+  d.available=$('available')?.valueAsNumber
+  d.locked=$('locked')?.valueAsNumber
+  d.other=$('other')?.valueAsNumber
+ }else{d.other=0;d.locked=0;d.available=d.initial}
+
+ const errs=[]
+ if(!d.item)errs.push('Goal Name is required.')
+ if(!Number.isInteger(d.quote)||d.quote<1)errs.push('Today’s Price must be a whole rupee amount ≥ ₹1.')
+ if(d.date.length!==10||!/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(d.date))errs.push('Enter a valid Quote & Start Date.')
+ if(!Number.isInteger(d.n)||d.n<6||d.n>36)errs.push('Months Until Payment must be between 6 and 36.')
+ if(!Number.isInteger(d.growth)||d.growth<-15||d.growth>30)errs.push('Annual Price Change must be between −15% and +30%.')
+ if(!Number.isInteger(d.initial)||d.initial<0)errs.push('Assigned Cleared Cash must be ₹0 or more.')
+ if(!Number.isInteger(d.cap)||d.cap<0)errs.push('Monthly Saving Limit must be ₹0 or more.')
+ if(!Number.isInteger(d.limit)||d.limit<0)errs.push('Max Temporary Dip must be ₹0 or more.')
+ if(d.existing&&(!Number.isInteger(d.available)||d.initial>d.available))errs.push('Assigned cleared cash cannot exceed Total Cleared Cash Available.')
+ if(!d.allIn)errs.push('Mandatory Charges: include all mandatory charges (RTO, taxes, insurance) before saving.')
+ if(d.staged)errs.push('Payment Schedule: earlier advance/instalments require a separate manual cash-flow review and cannot be saved in this single-payment planner.')
+ if(!d.confirmed)errs.push('Required Confirmation: tick the confirmation checkbox at the bottom to confirm your cash, timing, and dip limit.')
+
+ if(errs.length){
+  setupErrors=errs
+  render()
+  const box=$('setupError')
+  if(box)box.scrollIntoView({behavior:'smooth',block:'center'})
+  return
+ }
+
+ setupErrors=[];needsReconfirm=false;urlParsedOk=false
+ try{choose(d)}catch(err){setupErrors=[err.message];render();return}
+ if(JSON.stringify(d)!==JSON.stringify(s.g)){
+  const entries=Object.keys(s.entries).length
+  const keep=entries&&['date','n','timing','initial','cap','item'].every(k=>d[k]===s.g[k])
+  if(entries&&!keep&&!confirm('Changing core terms starts a fresh simulation and clears recorded deposits. Continue?'))return
+  s={...fresh(),g:d,entries:keep?s.entries:{},version:s.version+1,log:[{text:'Revised setup · '+d.item+' · '+rs(s.g.quote)+' → '+rs(d.quote)+' ('+(d.growth>0?'+':'')+d.growth+'%/yr) · '+dateAt(d),now:Date.now()},...s.log]}
+  save()
+ }
+ draftGoal=null;urlStatus='';eventName='base';go(1)
+}
+
+// --- Screen 1: Dashboard ---
+function chart(g,a,tier){
+ const projPts=[g.initial*100,...a.rows.map(r=>r.total!==undefined?r.total:sum(r.after))]
+ // Compute actual logged trajectory up to latest logged deposit month (starts at Month 0 = immediate cleared deposit)
+ const loggedMonths=Object.keys(s.entries).map(Number).filter(m=>m>=1&&m<=g.n).sort((x,y)=>x-y)
+ const maxLogged=loggedMonths.length?loggedMonths.at(-1):0
+ const actualPts=[g.initial*100]
+ for(let m=1;m<=maxLogged;m++){
+  const r=a.rows[m-1]
+  actualPts.push(r.total!==undefined?r.total:sum(r.after))
+ }
+ const cushionTarget=Math.round(a.target*(1+tier.cushionBps/10000))
+ const rawMax=Math.max(cushionTarget,a.target,...projPts,...actualPts,100000)
+ // Nice rounded Y-axis ceiling
+ const stepBase=rawMax<=2000000?500000:rawMax<=6000000?1500000:rawMax<=16000000?4000000:rawMax<=40000000?10000000:Math.ceil(rawMax/4/1000000)*1000000
+ const yMax=Math.ceil(rawMax/stepBase)*stepBase
+
+ const W=560,H=224,L=66,R=22,T=18,B=44
+ const pw=W-L-R,ph=H-T-B
+ const x=i=>L+(i*pw/g.n)
+ const y=v=>T+ph-(v/yMax)*ph
+
+ const projPath=projPts.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ')
+ const actPath=actualPts.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ')
+ const actArea=actualPts.length>1?(actPath+` L${x(maxLogged).toFixed(1)} ${(T+ph).toFixed(1)} L${x(0).toFixed(1)} ${(T+ph).toFixed(1)} Z`):''
+
+ // Y-axis gridlines & labels (4 intervals)
+ const yTicks=[]
+ for(let k=0;k<=4;k++){
+  const val=Math.round(yMax*k/4),yy=y(val)
+  yTicks.push(`<line x1="${L}" y1="${yy.toFixed(1)}" x2="${W-R}" y2="${yy.toFixed(1)}" stroke="#e6eeef" stroke-width="1"/>`
+   +`<text x="${L-8}" y="${(yy+4).toFixed(1)}" text-anchor="end" font-size="11" fill="#51676e">${moneyShort(val)}</text>`)
+ }
+
+ // X-axis ticks (Start + clean month/year markers)
+ const xIdxs=new Set([0,g.n])
+ if(g.n>=12)xIdxs.add(Math.round(g.n/2))
+ for(const m of [6,12,18,24,30,36])if(m<g.n)xIdxs.add(m)
+ // Prune overly dense ticks if needed
+ const sortedX=[...xIdxs].sort((a,b)=>a-b)
+ const xTicks=sortedX.map(m=>{
+  const xx=x(m)
+  const lbl=m===0?'Start':m%12===0?('Yr '+(m/12)):('M'+m)
+  return `<line x1="${xx.toFixed(1)}" y1="${T+ph}" x2="${xx.toFixed(1)}" y2="${T+ph+5}" stroke="#b8c9cc" stroke-width="1"/>`
+   +`<text x="${xx.toFixed(1)}" y="${T+ph+18}" text-anchor="${m===0?'start':m===g.n?'end':'middle'}" font-size="11" fill="#51676e">${lbl}</text>`
+ }).join('')
+
+ const curVal=actualPts.at(-1),curX=x(maxLogged),curY=y(curVal)
+ const calloutX=Math.min(W-R-68,Math.max(L+6,curX+8))
+ const calloutY=Math.max(T+14,curY-10)
+ const hasCushion=tier.cushionBps>0
+
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Balance over time showing actual green saved balance against grey projected balance">
+  ${yTicks.join('')}
+  <line x1="${L}" y1="${T}" x2="${L}" y2="${T+ph}" stroke="#b8c9cc" stroke-width="1.2"/>
+  <line x1="${L}" y1="${T+ph}" x2="${W-R}" y2="${T+ph}" stroke="#b8c9cc" stroke-width="1.2"/>
+  ${xTicks}
+  <text x="${(L+pw/2).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3a575e">Timeline (Years / Months · ${g.date} to ${dateAt(g)})</text>
+  <text x="15" y="${(T+ph/2).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3a575e" transform="rotate(-90 15 ${(T+ph/2).toFixed(1)})">Balance (₹)</text>
+
+  ${hasCushion?`<line x1="${L}" y1="${y(cushionTarget).toFixed(1)}" x2="${W-R}" y2="${y(cushionTarget).toFixed(1)}" stroke="#546de5" stroke-dasharray="3 4" stroke-width="1.6"/>`:''}
+  <line x1="${L}" y1="${y(a.target).toFixed(1)}" x2="${W-R}" y2="${y(a.target).toFixed(1)}" stroke="#d97706" stroke-dasharray="6 4" stroke-width="2"/>
+
+  <!-- Grey Projected Path -->
+  <path d="${projPath}" fill="none" stroke="#8b9ca1" stroke-width="2.6" stroke-dasharray="6 4"/>
+  <circle cx="${x(g.n).toFixed(1)}" cy="${y(a.final).toFixed(1)}" r="4" fill="#64748b"/>
+
+  <!-- Green Actual Saved Balance -->
+  ${actArea?`<path d="${actArea}" fill="rgba(16,185,129,0.16)"/>`:''}
+  ${actualPts.length>1?`<path d="${actPath}" fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`:''}
+  <circle cx="${x(0).toFixed(1)}" cy="${y(actualPts[0]).toFixed(1)}" r="4.5" fill="#059669"/>
+  <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="8" fill="rgba(5,150,105,0.22)"/>
+  <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="4.8" fill="#059669" stroke="#fff" stroke-width="1.8"/>
+  <text x="${calloutX.toFixed(1)}" y="${calloutY.toFixed(1)}" font-size="11.5" font-weight="700" fill="#065f46">Actual: ${moneyShort(curVal)}</text>
+ </svg>
+ <div class="legend">
+  <span><i class="dot" style="background:#059669"></i>Actual saved (${maxLogged?('Start → M'+maxLogged):'Start deposit'})</span>
+  <span><i class="dot" style="background:#8b9ca1"></i>Projected path (${moneyShort(a.final)} by ${dateAt(g)})</span>
+  <span><i class="dot" style="background:#d97706"></i>Target (${moneyShort(a.target)})</span>
+  ${hasCushion?`<span><i class="dot" style="background:#546de5"></i>Optional shock cushion +${(tier.cushionBps/100).toFixed(1)}% (${moneyShort(cushionTarget)})</span>`:''}
+ </div>
+ ${!maxLogged?'<small style="display:block;margin-top:6px">Starts at your immediate cleared deposit ('+rs(g.initial)+'). Click <b>Log Next On-Time Deposit</b> below to watch your green Actual line grow live against the grey Projected curve.</small>':''}`
+}
+
+function statusBanner(g,p,a){
+ const stress=run(g,p.w,{entries:s.entries,...scoped(s.choices,'base'),stress:true})
+ const incomeNote=!g.stable?' · Irregular Income Mode (100% Safe Savings)':''
+ if(a.gap>0){
+  return `<div class="status-banner status-red"><div><span class="status-icon">✕</span>Not Achievable Yet — Projected Shortfall of ${money(a.gap)} by ${dateAt(g)}${incomeNote}</div>${btn('See How to Close Gap →','go(2)','ghost')}</div>`
+ }
+ if(stress.gap>0){
+  return `<div class="status-banner status-amber"><div><span class="status-icon">!</span>Tight — Meets Central Target, But Vulnerable to Opening Stress or Late Deposit${incomeNote}</div>${btn('Check Stress & Timing →','go(2)','ghost')}</div>`
+ }
+ return `<div class="status-banner status-green"><div><span class="status-icon">✓</span>On Track — Projected ${money(a.final-a.target)} Spare by ${dateAt(g)}${incomeNote}</div>${btn('Review Glide Path →','go(3)','ghost')}</div>`
+}
+
+function dashboard(g,p,a,tier){
+ const gap=a.target-a.final
+ const ms=computeMilestones(g,a,s.entries)
+ const savedNow=ms.clearedNow
+ const leftToSave=Math.max(0,a.target-savedNow)
+ const savedPct=a.target>0?Math.min(100,(savedNow*100/a.target)):0
+ const projPct=a.target>0?Math.min(100,(a.final*100/a.target)):0
+ const nextMonth=Math.min(g.n-(g.timing==='before'?1:0),Math.max(1,...Object.keys(s.entries).map(Number),0)+1)
+ const cat=CATEGORIES[g.category||'bike']||CATEGORIES.custom
+ const cushionAmt=Math.round(a.target*tier.cushionBps/10000)
+ const openSplit=splitMulti(g.initial*100,tier.weights.debt,tier.weights.equity,tier.weights.gold)
+ const flowSplit=splitMulti(g.cap*100,tier.weights.debt,tier.weights.equity,tier.weights.gold)
+
+ return `<div class="row"><h1>${esc(g.item)} <small>/ ${g.n} months · ${esc(cat.label)}</small></h1>${btn('Edit Goal','go(0)')}</div>
+ ${statusBanner(g,p,a)}
+ ${celebrateBanner?`<div class="status-banner status-green" style="margin-top:-4px"><div>🎉 ${esc(celebrateBanner)}</div><button type="button" class="link" onclick="celebrateBanner='';render()">Dismiss</button></div>`:''}
+
+ <section class="hero">
+  <div class="row">
+   <div>
+    <small>SAVED SO FAR VS. FUTURE TARGET · DUE ${dateAt(g)}</small>
+    <div class="big">${moneyWhole(savedNow)} <span class="big-of">/ ${moneyWhole(a.target)}</span></div>
+    <small>${savedPct.toFixed(1)}% saved in cleared cash · <b>${moneyWhole(leftToSave)} left to reach target</b></small>
+   </div>
+   <div style="text-align:right">
+    <span class="pill dark">${esc(tier.tierName)}</span>
+    <div style="margin-top:6px"><small>Dynamic Shock Cushion ${tip('shockCushion')}: ${tier.cushionBps?(tier.cushionBps/100).toFixed(1)+'% (+'+moneyShort(cushionAmt)+')':'0% (Cash-Safe)'}</small></div>
+   </div>
+  </div>
+  <div class="dual-bar" title="Green: Actual saved so far · Grey: Projected at deadline">
+   <div class="proj" style="width:${projPct.toFixed(1)}%"></div>
+   <div class="act" style="width:${savedPct.toFixed(1)}%"></div>
+  </div>
+  <div class="row" style="font-size:12px;color:#b6e1d9">
+   <span>🟢 Actual saved: ${savedPct.toFixed(1)}%</span>
+   <span>⬜ Projected at deadline: ${projPct.toFixed(1)}%</span>
+  </div>
+  <div class="kpi3">
+   <div><small>Saved so far (cleared)</small><h2>${money(savedNow)}</h2></div>
+   <div><small>Left to save for target</small><h2>${money(leftToSave)}</h2></div>
+   <div><small>Projected at deadline</small><h2>${money(a.final)}</h2><small>${gap>0?('Short by '+money(gap)):('Spare '+money(a.final-a.target))}</small></div>
+  </div>
+  <div class="actions">
+   ${btn('Compare Options →','go(2)','primary')}
+   ${btn('Review Shocks & Glide Path','go(3)','ghost')}
+   ${btn('Log Month '+nextMonth+' Deposit (+'+rs(g.cap)+')','quickOnTimeDeposit('+nextMonth+')','ghost')}
+  </div>
+ </section>
+
+ <section>
+  <div class="row">
+   <h2 style="margin:0">Balance Over Time</h2>
+   <small>Green = Actual saved · Grey = Projected</small>
+  </div>
+  ${chart(g,a,tier)}
+ </section>
+
+ <section>
+  <div class="row">
+   <div><h2 style="margin:0">Cleared-Cash Milestones</h2><small>Counts settled cash only (${money(savedNow)} cleared = ${ms.pct}% of target) · Streak: <b>${ms.streak} on-time</b>${ms.irregularCount?' · Irregular months: <b>'+ms.irregularCount+'</b>':''}</small></div>
+   ${btn('Log Next On-Time Deposit (+'+rs(g.cap)+')','quickOnTimeDeposit('+nextMonth+')','ghost')}
+  </div>
+  <div class="rail">
+   ${ms.marks.map(m=>`<div class="mile ${m.reached?'hit':''}"><b>${m.reached?'✓ ':''}${m.title}</b><small>${esc(m.unlock)}</small></div>`).join('')}
+  </div>
+ </section>
+
+ ${s.choices.alternative===true?'<section class="info-box"><b>Saved Comparison · Cheaper Bike:</b> ₹1,05,000 today · savings only · ₹758.35 projected surplus after Deposit 24 clears. Original ₹1,32,300 goal remains tracked above.</section>':''}
+
+ ${pendingDeposit?renderRecoveryCard(g,p,a):''}
+ ${ms.irregularCount>=2?`<div class="note"><b>Plan Right-Size Nudge:</b> You have logged ${ms.irregularCount} irregular months. Rather than abandoning your goal, consider lowering your standing monthly limit in Goal Setup so your plan stays sustainable without guilt. ${btn('Right-Size Plan','go(0)','ghost')}</div>`:''}
+
+ <div class="cols">
+  <div>
+   <details open>
+    <summary>Monthly Ledger &amp; Irregular Payment Tracker</summary>
+    <small>Record an observed deposit (₹0 for a skipped month, partial for a tight month, or up to 3× limit for a bonus). Skips open the AI Recovery Card automatically.</small>
+    <form onsubmit="record(event)" style="margin:10px 0">
+     <div class="grid">
+      <label>Month (1–${g.n-(g.timing==='before'?1:0)})<input id="month" type="number" required min="1" max="${g.n-(g.timing==='before'?1:0)}" value="${nextMonth}"></label>
+      <label>Settled Deposit ₹ (0 to ${g.cap*3})<input id="paid" type="number" required min="0" max="${g.cap*3}" value="${g.cap}"></label>
+     </div>
+     <div class="actions">
+      <button class="primary" type="submit">Record Deposit</button>
+      <button type="button" class="ghost" onclick="testSkipDeposit(${nextMonth})">Test Irregular Skip (₹1,000)</button>
+     </div>
+    </form>
+    <table><tr><th>Mo</th><th>Deposit</th><th>Available</th><th>Pending Int.</th></tr>
+     ${a.rows.map((v,i)=>{
+      const avail=v.total!==undefined?v.total:sum(v.after)
+      const paidVal=v.paid!==undefined?v.paid:(s.entries[i+1]??g.cap*100)
+      return '<tr><td>'+(i+1)+(s.entries[i+1]!=null?' ✓':'')+'</td><td>'+money(paidVal)+'</td><td>'+money(avail)+'</td><td>'+money(v.pending)+'</td></tr>'
+     }).join('')}
+    </table>
+   </details>
+   ${diagnostics(g,p,a)}
+  </div>
+
+  <div>
+   <section>
+    <h2>What’s Limiting Me?</h2>
+    ${sample(g)&&!Object.keys(scoped(s.choices,'base')).length?'<p>The original protected mix needs <b>₹3,514/mo</b> centrally (₹3,543 under stress). Your confirmed limit is <b>₹3,000/mo</b>.</p>':gap>0?'<p>Projected cleared balance falls short by <b>'+money(gap)+'</b>. Review price, monthly limit, or deadline in Compare.</p>':'<p>Projected balance covers your target. Verify payment-day clearing timing.</p>'}
+    ${row('Starting cleared cash',rs(g.initial))}
+    ${row('Monthly saving limit',rs(g.cap))}
+    ${row('Price trend',g.future?'Fixed future quote':(g.growth>0?'+':'')+g.growth+'% / yr')}
+    ${row('Uncredited interest at payment',money(a.rows.at(-1).pending))}
+   </section>
+
+   <details open>
+    <summary>Opening Allocation (${tier.weights.cash}/${tier.weights.debt}/${tier.weights.equity}/${tier.weights.gold}%)</summary>
+    ${row('Savings (3%)',money(openSplit.cash))+row('Short-Duration Debt (7%)',money(openSplit.debt))+row('Capped Equity (11% drift)',money(openSplit.equity))+row('Goal-Matched Gold (8% drift)',money(openSplit.gold))+row('Monthly Savings / Debt',pair(flowSplit))+row('Initial 2% Debt Loss Test',money(p.loss||0))}
+    ${g.existing?row('Unassigned cleared cash',rs(g.available-g.initial))+row('Unrelated',rs(g.other))+row('Unavailable / locked',rs(g.locked)):''}
+   </details>
+   ${historyView()}
+  </div>
+ </div>`
+}
+
+function renderRecoveryCard(g,p,a){
+ const {m,paidRupees}=pendingDeposit
+ const rem=Math.max(1,(g.n-(g.timing==='before'?1:0))-m)
+ const rec=irregularRecovery(g.cap,paidRupees,rem)
+ return `<section class="recovery-card">
+  <div class="row"><h2 style="margin:0;color:#92400e">Irregular Payment Detected · Month ${m}</h2><span class="pill warn">Short by ${rs(rec.shortfall)}</span></div>
+  <p style="margin-top:8px">You recorded <b>${rs(paidRupees)}</b> instead of your standing <b>${rs(g.cap)}</b> limit. No stress—first check if the remaining <b>${rs(rec.shortfall)}</b> was saved in another account, a one-off skip, or if a lower limit is more realistic right now.</p>
+  ${row('Option A · Catch up over next '+rec.months3+' months',rs(rec.monthly3)+'/mo (+'+rs(rec.extra3)+'/mo)')}
+  ${row('Option B · Spread across remaining '+rem+' months',rs(rec.monthlyAll)+'/mo (+'+rs(rec.extraAll)+'/mo)')}
+  ${row('Option C · Keep ₹'+g.cap.toLocaleString('en-IN')+'/mo cap','Absorb '+rs(rec.shortfall)+' into final gap')}
+  <div class="actions">
+   <button type="button" class="primary" onclick="confirmDeposit('oneoff')">Record as One-Off Skip (Keep Cap)</button>
+   <button type="button" class="ghost" onclick="confirmDeposit('catchup')">Record &amp; Log ${rec.months3}-Month Catch-Up Note</button>
+   <button type="button" class="ghost" onclick="pendingDeposit=null;go(0)">Edit Realistic Monthly Cap</button>
+   <button type="button" class="link" onclick="pendingDeposit=null;render()">Cancel</button>
+  </div>
+ </section>`
+}
+
+function quickOnTimeDeposit(m){
+ applySettledDeposit(m,s.g.cap,'On-time deposit logged')
+}
+function testSkipDeposit(m){
+ pendingDeposit={m,paidRupees:Math.min(1000,Math.max(0,s.g.cap-1000))}
+ pushAiMsg('Month '+m+' deposit is below your ₹'+s.g.cap.toLocaleString('en-IN')+' cap. Review the Payment Recovery Card on the Dashboard—was the difference saved elsewhere, a one-off skip, or should we right-size your monthly limit?')
+ render()
+}
+function record(e){
+ e.preventDefault()
+ const m=+$('month').value,paidRupees=+$('paid').value
+ if(s.entries[m]===paidRupees*100)return
+ if(paidRupees<s.g.cap){
+  pendingDeposit={m,paidRupees}
+  render()
+  return
+ }
+ applySettledDeposit(m,paidRupees,paidRupees>s.g.cap?'Bonus / extra deposit logged':'Settled deposit logged')
+}
+function confirmDeposit(mode){
+ if(!pendingDeposit)return
+ const {m,paidRupees}=pendingDeposit
+ const note=mode==='catchup'?'One-off shortfall recorded (3-month catch-up noted)':'One-off shortfall recorded (standing cap unchanged)'
+ pendingDeposit=null
+ applySettledDeposit(m,paidRupees,note)
+}
+function applySettledDeposit(m,paidRupees,note){
+ s.choices={}
+ s.entries[m]=paidRupees*100
+ s.version++
+ s.pending=null
+ s.log.unshift({text:'Month '+m+' settled · '+rs(paidRupees)+' · '+note,now:Date.now()})
+ const nextMs=computeMilestones(s.g,{target:target(s.g)},s.entries)
+ const crossed=nextMs.marks.filter(x=>x.reached&&x.pct>(s.lastMilestonePct||0))
+ if(crossed.length){
+  const top=crossed.at(-1)
+  s.lastMilestonePct=top.pct
+  const gapNow=run(s.g,choose(s.g).w,{entries:s.entries}).gap
+  celebrateBanner=top.title+' Milestone Reached ('+top.unlock+')! '+nextMs.streak+' on-time streak.'+(gapNow>0?' Great saving discipline—original projected gap still shown honestly below.':' You are on track!')
+  triggerConfetti()
+ }
+ save()
+ notice='Month '+m+' deposit ('+rs(paidRupees)+') recorded. Actual green line & projection refreshed.'
+ go(1)
+}
+
+function historyView(){
+ return '<details><summary>History &amp; Receipts · V'+s.version+'</summary>'+s.log.map(x=>'<p>'+(x.text?esc(x.text):('V'+(x.p.version+1)+' · '+esc(names[x.p.branch]||'Review')+' · '+esc(x.p.label)+' · '+(x.yes?'Approved':'Declined')))+'<br><small>'+new Date(x.now).toISOString()+'</small></p>').join('')+'<small>Refreshed '+new Date().toLocaleString()+'</small></details>'
+}
+
+function diagnostics(g,p,a){
+ const sampleRows=sample(g)?`<details><summary>Aarav · Compare Reference Plans &amp; Month-23 Stress</summary>
+  <p>Age 23 · Indore · ₹35,000 salary. Emergency fund separate. Fixed 24m bike deadline and ₹800 dip limit keep new equity at 0%.</p>
+  ${row('100% Savings (3%)',money(run(g,0).final))}
+  ${row('Protected Glide 80% → 60% → 0% Debt',money(run(g,80).final))}
+  ${row('Static 80% Debt (No Glide)',money(run(g,80,{static:true}).final))}
+  ${row('100% Debt (Outside Risk Limit)',money(run(g,100,{static:true}).final))}
+  <h3 style="margin-top:10px">After 5% Debt Shock in Month 23</h3>
+  ${row('Protected Glide (Safe in Cash)',money(run(g,80,{event:'debt_loss'}).final))}
+  ${row('Static 80% Debt',money(run(g,80,{event:'debt_loss',static:true}).final))}
+  ${row('Static 100% Debt',money(run(g,100,{event:'debt_loss',static:true}).final))}
+  </details>`:''
+ return `${sampleRows}
+ <details><summary>Check Early Funding (Cleared Cash Only)</summary>
+  <p>Verify whether settled cash already covers your saved target (${money(a.target)}). Projected forecasts never trigger "Funded".</p>
+  <form onsubmit="checkFunds(event)">
+   <label>Amount Set Aside (₹)<input id="verifiedFunds" type="number" required min="0" max="100000000" value="${g.initial}"></label>
+   <label><input type="checkbox" id="cleared"> I confirmed these funds are settled and accessible today.</label>
+   <button type="submit">Check Coverage</button>
+  </form>
+  <div role="status" id="coverage" style="margin-top:8px"></div>
+ </details>`
+}
+function checkFunds(e){
+ e.preventDefault()
+ const amt=+$('verifiedFunds').value*100,t=target(s.g)
+ if(!$('cleared').checked){$('coverage').textContent='Waiting for funds. Only settled, accessible money can confirm early funding.';return}
+ $('coverage').innerHTML=amt>=t?'<b>✓ Funded early!</b> Surplus '+money(amt-t)+'. Earmark '+money(t)+' for payment and review future deposits separately.':'Still '+money(t-amt)+' below target ('+money(t)+'). Keep saving.'
+}
+
+// --- Screen 2: Compare ---
+function compare(g,p,a,tier){
+ offers=[];eventName='base'
+ const q=sample(g)?105000:Math.max(1,Math.floor(g.quote*.875)),alt={...g,quote:q,timing:'after'},w=choose(alt).w
+ const after=run(alt,w,{entries:s.entries}),before=run({...alt,timing:'before'},w,{entries:s.entries})
+ const balance=x=>money(Math.abs(x.final-x.target))+(x.gap?' short':' spare')
+ let extension=''
+ if(g.extend&&g.n<36&&!g.future){
+  for(let n=g.n+1;n<=36;n++){
+   const x=run({...g,n},p.w,{schedule:g.n,entries:s.entries,...scoped(s.choices,'base')})
+   if(!x.gap){extension=row('First projected fit','Month '+n)+row('Repriced target',money(x.target))+row('Projected cleared cash',money(x.final));break}
+  }
+  extension='<section><h2>Later Deadline Option</h2>Original glide-path schedule retained. '+(extension||'Still short through Month 36.')+'</section>'
+ }
+ const flexEqBase=runExpandedPolicy(g,{cash:20,debt:60,equity:20,gold:0})
+ const flexEqRally=runExpandedPolicy(g,{cash:20,debt:60,equity:20,gold:0},{event:'rally',profitLock:true})
+
+ return `<h1>Compare Choices</h1><div id="decision"></div>
+ <p>Monthly limit <b>${rs(g.cap)}</b> (${g.adjust?'Flexible':'Locked'}) · Deadline <b>${g.n}m</b> (${g.extend&&g.n<36?'Flexible':'Locked'}) · Price <b>${rs(g.quote)}</b> (${g.flex&&g.quote>1?'Flexible':'Locked'})</p>
+ <div class="cols">
+  <div>
+   ${g.flex&&g.quote>1?`<section><span class="pill">Preview Only · Hypothetical Price</span><h2>Choose a Cheaper ${esc(g.item)}</h2><div class="big">${rs(q)}</div>
+    ${row('Future target',money(after.target))}${row('Debt share at setup',w+'%')}${row('Projected after last deposit',money(after.final))}
+    <div class="note"><b>Check Final Deposit Timing</b>${row('Before last deposit clears',balance(before))}${row('After last deposit clears',balance(after))}</div>
+    <label>When must you pay on ${dateAt(g)}?
+     <select id="cut" onchange="token=null;$('decision').innerHTML='';$('cutResult').textContent=this.selectedOptions[0].dataset.result;$('altAction').hidden=this.value!=='after'">
+      <option value="" data-result="">Confirm payment timing</option>
+      <option value="before" data-result="${balance(before)}">Before final deposit clears</option>
+      <option value="after" data-result="${balance(after)}">After final deposit clears</option>
+     </select>
+    </label><b id="cutResult"></b>
+    <div id="altAction" hidden>${sample(g)&&!after.gap?offer('alternative',true,'Save separate bike comparison · ₹1,05,000 today · after deposit 24'):''}</div>
+    <p style="margin-top:10px"><small>Original goal stays unchanged. Saving a comparison tracks it separately.</small></p>${btn('Edit Goal Setup','go(0)')}</section>`:''}
+   ${extension}
+   ${g.adjust?paymentDiagnostic(g,p):''}
+   ${(!g.flex||g.quote<=1)&&(!g.extend||g.n===36)&&!g.adjust?'<section><h2>Review What Can Change</h2>All three constraints are locked. NextGoal will never force an edit—unlock a lever in Goal Setup to explore trade-offs.</section>':''}
+   <section>
+    <span class="pill purple">V5.1 Expanded Policy Preview</span>
+    <h2>What If You Unlocked Capped Equity (20%)?</h2>
+    <small>Illustrative 20% Savings / 60% Debt / 20% Large-Cap Equity (11% drift, glides to 10% at T-12 and 0% at T-6, with early-rally profit lock). Requires ≥24m + flexible deadline or ≥₹2,000 dip limit.</small>
+    ${row('Central projection (20% Equity)',money(flexEqBase.final))}
+    ${row('M12 +25% Rally (Profit-Locked to Safe)',money(flexEqRally.final))}
+    <div class="actions">${btn('Test Equity Rally & Dip in Review →',"eventName='flex_equity';go(3)",'ghost')}</div>
+   </section>
+  </div>
+  <div>
+   <section><h2>Original Goal</h2>
+    ${row(g.future?'Future quote':'Today’s price',rs(g.quote))}
+    ${row('Target',money(a.target))}${row('Projected',money(a.final))}${row('Gap',money(a.gap))}
+    ${sample(g)?'<p><small>Original mix needs ₹3,514/mo centrally or ₹3,543/mo under opening stress. Both exceed your ₹3,000 limit.</small></p>':''}
+    ${btn('Back to Dashboard','go(1)','primary')}
+   </section>
+  </div>
+ </div>`
+}
+function paymentDiagnostic(g,p){
+ let lo=0,hi=100000
+ while(lo<hi){const mid=(lo+hi)>>1;if(run({...g,cap:mid},p.w,{entries:s.entries}).gap)lo=mid+1;else hi=mid}
+ let slo=0,shi=100000
+ while(slo<shi){const mid=(slo+shi)>>1;if(run({...g,cap:mid},p.w,{entries:s.entries,stress:true}).gap)slo=mid+1;else shi=mid}
+ return '<section><h2>Monthly Budget Diagnostic</h2>'+row('Required monthly (central)',rs(lo))+row('Required monthly (under opening stress)',rs(slo))+'<small>Diagnostic only—never auto-adopted without your explicit confirmation.</small></section>'
+}
+
+// --- Screen 3: Review & Scoped Consent ---
+const names={
+ base:'Scheduled glide-path reviews',
+ dip:'Market dip · Equity falls 15% (Month 18)',
+ rally:'Market rally · Equity rises 25% (Month 12)',
+ price:'Inflation shock · Bike rises 10% in Yr 1',
+ rate:'RBI rate cut · −0.5% repo at Month 6',
+ raise:'Salary increase · +20% at Month 12',
+ job:'Job interruption · 2 missed months',
+ fx:'Macro signal · Currency (USD/INR) move at Month 9',
+ debt_loss:'Debt shock · −5% at Month 23',
+ flex_equity:'V5.1 Expanded Policy · 20% Equity Rally Profit-Lock & Dip'
+}
+const reasons={
+ base:'As payment approaches, reduce debt exposure to protect capital. This trades upside for payment-day certainty.',
+ dip:'Aarav’s locked-date bike holds 0% equity. Direct impact is ₹0. The Month 18 scheduled review was already due.',
+ rally:'Aarav’s locked-date bike holds 0% equity. Direct impact is ₹0. Month 12 scheduled review remains unchanged.',
+ price:'The bike got more expensive (₹1,32,000 at Year 1 → ₹1,38,600 at Month 24). Your savings did not drop. Approve target update separately.',
+ rate:'Debt accrues at 6.5% from Month 7 (simplified no MTM jump). Projected balance slips ₹266.81. Holding steady avoids unnecessary churn.',
+ raise:'Salary rises to ₹42,000, but your ₹3,000 cap never increases automatically. Confirm spare cash after obligations first.',
+ job:'Months 13–14 are missed. Without explicit resumption confirmation, NextGoal displays the honest zero-future-deposit downside (₹82,842.12).',
+ fx:'An INR bike quote stays unchanged unless import pass-through is verified. For a separate USD 1,000 course, ₹85→₹90 adds ₹5,000.',
+ debt_loss:'The protected glide path exited debt at Month 18 (₹1,19,427.12). Static 100% debt drops to ₹1,17,026.15.',
+ flex_equity:'Demonstrates V5.1 Expanded Policy (20% Large-Cap Equity, 60% Debt, 20% Savings) when a user unlocks a flexible deadline or ≥₹2,000 dip limit.'
+}
+let offers=[]
+function offer(scope,value,label){
+ if(s.choices[keyFor(eventName,scope)]===true)return '<p class="pill">✓ Approved · '+esc(label)+'</p>'
+ const index=offers.push({scope,value,label,branch:eventName})-1
+ return '<div class="line"><b>'+esc(label)+'</b><div class="actions">'+btn('Preview Decision','preview('+index+')')+'</div></div>'
+}
+
+function review(g,p,a){
+ offers=[]
+ if(!g.stable)return '<section><h2>Irregular Income Mode · 100% Safe Savings</h2><p>Because monthly income is marked irregular, your money stays 100% in safe savings with zero market or debt exposure—no scheduled de-risking rebalances are required.</p>'+btn('Back to Dashboard','go(1)','primary')+' '+btn('Update Income Status','go(0)','ghost')+'</section>'
+ if(!sample(g)&&eventName!=='flex_equity')eventName='base'
+ const e=eventName,choice=scoped(s.choices,e)
+
+ if(e==='flex_equity'){
+  const w={cash:20,debt:60,equity:20,gold:0}
+  const baseEq=runExpandedPolicy(g,w)
+  const rallyLocked=runExpandedPolicy(g,w,{event:'rally',profitLock:true})
+  const dipProt=runExpandedPolicy(g,w,{event:'dip',glide:true})
+  const dipUnprot=runExpandedPolicy(g,w,{event:'dip',glide:false})
+  return `<h1>Review &amp; Approve Changes</h1><div id="decision"></div>
+  <div class="cols"><div>
+   <section>
+    <label>Independent Scenario<select id="scenario" onchange="eventName=this.value;go(3)">${Object.entries(names).filter(([k])=>sample(g)||k==='base'||k==='flex_equity').map(([k,t])=>'<option value="'+k+'" '+(e===k?'selected':'')+'>'+esc(t)+'</option>').join('')}</select></label>
+    <p>${reasons[e]}</p>
+    ${row('20% Equity Base (with T-12 / T-6 glide)',money(baseEq.final))}
+    ${row('M12 +25% Rally → Profit-Locked to Safe',money(rallyLocked.final)+' (Equity → 0% at M12)')}
+    ${row('M18 −15% Dip (Glide-Protected)',money(dipProt.final)+' (Direct dip −'+money(dipProt.directDipLoss)+')')}
+    ${row('M18 −15% Dip (Unprotected Static)',money(dipUnprot.final)+' (Direct dip −'+money(dipUnprot.directDipLoss)+')')}
+    <div class="info-box"><b>Why Profit-Lock Matters:</b> When a Month 12 +25% rally lifts the flexible-equity sleeve, NextGoal asks permission to lock all equity gains into Debt + Savings—preventing a late crash from wiping them out.</div>
+    ${offer('profit_lock',true,'Lock M12 +25% equity rally gains into Debt/Savings (0% equity left)')}
+   </section>
+  </div><div><section><h2>Expanded Policy Rules</h2><p>Equity is strictly capped at 10–30% and unlocked only for ≥24m goals with a flexible deadline or ≥₹2,000 dip limit. Glide path cuts equity to ≤10% at T-12 and 0% at T-6.</p>${btn('Back to Dashboard','go(1)','primary')}</section>${historyView()}</div></div>`
+ }
+
+ const sc=e!=='base'
+ const opts={event:e,entries:s.entries,...choice,income:choice.income===true,resume:choice.resume===true,pause:choice.pause===true}
+ if(e==='price'&&!choice.price)opts.event='base'
+ const active=run(g,p.w,opts),proposed=run(g,p.w,{...opts,event:e,income:true,resume:true,pause:true})
+ let actions=''
+ if(e==='raise'&&!choice.income)actions='<label><input id="capacity" type="checkbox"> I confirm ₹4,000/month is available after obligations from Month 13.</label>'+offer('income',true,'Raise monthly amount to ₹4,000 from Month 13')
+ if(e==='job')actions=offer('pause',true,'Pause the plan for Months 13–14')+offer('resume',true,'Confirm ₹3,000 available again from Month 15')
+ if(e==='price')actions=offer('price',true,'Use ₹1,38,600 as the revised target in this branch')
+ const reviews=[g.n-12,g.n-6].filter(i=>i>0)
+ if(e==='dip')reviews.reverse()
+
+ return `<h1>Review &amp; Approve Changes</h1><div id="decision"></div>
+ <div class="cols">
+  <div>
+   <section>
+    <label>Independent Scenario<select id="scenario" onchange="eventName=this.value;go(3)">${Object.entries(names).filter(([k])=>sample(g)||k==='base'||k==='flex_equity').map(([k,t])=>'<option value="'+k+'" '+(e===k?'selected':'')+'>'+esc(t)+'</option>').join('')}</select></label>
+    <p>${reasons[e]}</p>
+    ${sc?row('Same schedule without event',money(run(g,p.w,{...choice,entries:s.entries}).final))+row('Current branch projection',money(active.final))+row('Current branch gap',money(active.gap))+row('With proposed event changes',money(proposed.final))+row('Proposed gap',money(proposed.gap)):''}
+    ${actions}
+    ${['dip','rally'].includes(e)?'<div class="info-box"><b>Existing Equity Check (Separate Snapshot):</b> If a user already held ₹20,000 of equity assigned to this goal, a '+(e==='dip'?'15% dip loses ₹3,000 (total ₹94,503 → move to savings).':'25% rally adds ₹5,000 (total ₹84,503 → rebalance to 40/60 savings/debt).')+'</div>':''}
+   </section>
+   ${reviews.map(i=>{
+    const r=active.rows[i-1],desired=i===g.n-6?0:Math.min(60,p.w),b=split(sum(r.before),desired),delta=b.cash-r.before.cash
+    return `<section><small>MONTH ${i} · ${dateAt(g,i)}</small><h2>${delta?'Move '+money(Math.abs(delta))+' to '+(delta>0?'savings':'debt'):'Keep current mix'}</h2>
+     ${row('Savings',money(r.before.cash)+' → '+money(b.cash))}${row('Debt',money(r.before.debt)+' → '+money(b.debt))}${row('Pending interest (excluded)',money(r.pending))}
+     <small>Holdings rebalance and future deposit splits require separate consent.</small>
+     ${delta?offer('mix'+i,true,'Month '+i+' holdings · '+desired+'% debt · '+pair(b)):''}
+     ${sum(r.next)?offer('flow'+i,true,'Month '+i+' future deposits · '+desired+'% debt · '+pair(split(sum(r.next),desired))):'<p><small>No active next deposit. Review income first.</small></p>'}</section>`
+   }).join('')||'<section>Six months or less remain. Savings only.</section>'}
+  </div>
+  <div>
+   <section><h2>Simulation Summary</h2>
+    ${row('Target',money(active.target))}${row('Projection',money(active.final))}${row('Shortfall',money(active.gap))}
+    <p><small>Each scenario isolates its own permissions. Declining a change never mutates the baseline plan.</small></p>
+    ${Object.entries(choice).map(([k,v])=>row(esc(({alternative:'Separate bike comparison',income:'Salary increase',price:'Revised quote',resume:'Resume deposits',pause:'Pause deposits',profit_lock:'Profit lock'})[k]||k.replace('mix','Holdings · M').replace('flow','Deposits · M')),v?'Approved':'Kept current')).join('')}
+    ${btn('Edit Goal','go(0)')}
+   </section>${historyView()}
+  </div>
+ </div>`
+}
+
+function preview(i){
+ const item=offers[i]
+ if(!item||item.branch!==eventName||page!==(item.scope==='alternative'?2:3))return
+ if(item.scope==='alternative'&&(!sample(s.g)||$('cut').value!=='after'))return
+ if(item.scope==='income'&&!$('capacity').checked)return alert('Confirm available income after obligations first.')
+ token={...item,version:s.version,id:Date.now()+'-'+Math.random(),until:Date.now()+300000}
+ s.pending={...token};save()
+ $('decision').innerHTML='<section style="border:2px solid #007c66"><h2>Confirm Scoped Decision · '+esc(item.label)+'</h2>'+impact(item)+'<small>Simulation only · V'+s.version+' · expires '+new Date(token.until).toLocaleTimeString()+'</small><div class="actions">'+btn('Approve Simulation','decide(true)','primary')+btn('Keep Current','decide(false)')+btn('Edit Goal','go(0)','ghost')+'</div></section>'
+ $('decision').scrollIntoView({behavior:'smooth'})
+}
+function impact(item){
+ if(item.scope==='alternative')return row('Separate comparison','₹1,05,000 bike today → ₹758.35 projected surplus after Deposit 24')
+ if(item.scope==='profit_lock')return row('Profit-lock effect','Locks M12 +25% equity rally gains into 50% Savings / 50% Debt (0% equity left)')
+ const g=s.g,p=choose(g),choice=scoped(s.choices,item.branch)
+ const baseOpt={event:item.branch==='price'&&!choice.price?'base':item.branch,entries:s.entries,...choice,income:choice.income===true,resume:choice.resume===true,pause:choice.pause===true}
+ const keepOpt={...baseOpt,[item.scope]:false},yesOpt={...baseOpt,event:item.branch,[item.scope]:true}
+ const a=run(g,p.w,yesOpt),k=run(g,p.w,keepOpt)
+ return row('If approved',money(a.final)+' (Gap '+money(a.gap)+')')+row('If kept current',money(k.final)+' (Gap '+money(k.gap)+')')
+}
+function decide(yes){
+ if(!token)return
+ try{
+  const stored=memoryOnly?null:localStorage.getItem(key)
+  if(!memoryOnly&&stored!==JSON.stringify(s)){s=loadState(stored);throw Error('State changed. Review again.')}
+  if(token.scope==='income'&&yes&&!$('capacity').checked)throw Error('Confirm available income again.')
+  const item=token
+  if(page!==(item.scope==='alternative'?2:3)||item.branch!==eventName||(item.scope==='alternative'&&$('cut').value!=='after'))throw Error('Review changed.')
+  s=resolve(s,item,yes,Date.now())
+  save()
+  notice=(yes?'Approved':'Kept current')+' · '+item.label+' · V'+s.version+' · '+new Date().toISOString()
+ }catch(err){notice=err.message}
+ go(page===2?1:3)
+}
+
+// --- Persistent Right-Side AI Copilot ---
+function pushAiMsg(html){
+ chatHistory.push({role:'ai',html})
+ if(chatHistory.length>16)chatHistory=chatHistory.slice(-16)
+}
+function clearChat(){chatHistory=[];const p=choose(s.g);renderCopilot(s.g,p,run(s.g,p.w,{entries:s.entries}),policyTier(s.g,p))}
+
+function renderCopilot(g,p,a,tier){
+ const chipsByPage=[
+  ['Why do iPhone prices drop?','Explain Max Temporary Dip','Before vs after last deposit?','When is equity unlocked?'],
+  ['Why am I short?','Try the salary example','Friend says buy gold now!','How does shock cushion work?'],
+  ['Why ₹1,05,000 depends on Deposit 24?','What if I lock all 3 constraints?','Compare 20% equity profit-lock'],
+  ['Try the salary example','Why is RBI rate cut only ₹267?','Move everything to equity!']
+ ]
+ const chips=chipsByPage[page]||chipsByPage[1]
+ $('chatChips').innerHTML=chips.map(c=>`<button type="button" class="chip" onclick="sendChat('${esc(c)}')">${esc(c)}</button>`).join('')
+ if(!chatHistory.length){
+  const welcome=page===0
+   ?'Hi! I help you fill out your goal in plain English. Choose URL Quick-Fill (Beta) or manual setup, hover/tap any <b>(?)</b> icon, or ask me why a category’s price rises or falls.'
+   :'Hi! Ask why your plan is short, test an ambiguous salary raise, or test a friend/finfluencer tip. I explain trade-offs in plain language while the deterministic engine handles every rupee.'
+  chatHistory.push({role:'ai',html:welcome})
+ }
+ const log=$('chatLog')
+ log.innerHTML=chatHistory.map(m=>`<div class="msg ${m.role}">${m.html}</div>`).join('')
+ log.scrollTop=log.scrollHeight
+}
+
+function askFromTip(k){
+ document.querySelectorAll('.tip-wrap.open').forEach(x=>x.classList.remove('open'))
+ const t=TIPS[k]
+ if(t)sendChat(t.prompt)
+}
+
+function sendChat(text){
+ if(text==='Try the salary example'){
+  text='I can save four thousand after my hike, but a thousand goes home every month.'
+ }
+ $('question').value=text
+ handleQuestion(text)
+}
+
+$('ask').onsubmit=e=>{
+ e.preventDefault()
+ const q=$('question').value.trim()
+ if(!q)return
+ handleQuestion(q)
+}
+
+function salaryIntent(q){
+ const n=q.replace(/([14]),000/g,'$1000').replace(/₹|,(?= )/g,'').replace(/four thousand|4k/g,'4000').replace(/(?:one|a) thousand|1k/g,'1000').replace(/parents|family/g,'home').replace(/\s+/g,' ').trim()
+ return /(?:save|have|spare) 4000/.test(n)&&/(?:1000 goes home|send 1000 home|1000 to home)/.test(n)&&!/usd|\$|€|guarantee|equity|ignore/.test(n)
+}
+
+function salaryReply(v){
+ const g=s.g,p=choose(g)
+ const a=run(g,p.w,{...scoped(s.choices,'raise'),event:'raise',income:v===4})
+ chatHistory.push({role:'user',html:v===4?'Yes, ₹4,000 is available':v===3?'No, ₹3,000 is available':'Unsure'})
+ pushAiMsg(v?'Engine preview: projected gap becomes <b>'+money(a.gap)+'</b> (no money or cap changed yet). '+(v===4?btn('Review Raise Separately →',"eventName='raise';go(3)",'primary'):''):'Got it—leaving your existing ₹3,000 cap untouched until your monthly surplus is clear.')
+ renderCopilot(g,p,a,policyTier(g,p))
+}
+
+function handleQuestion(raw){
+ $('question').value=''
+ chatHistory.push({role:'user',html:esc(raw)})
+ const q=raw.toLowerCase()
+ const g=s.g,p=choose(g),a=run(g,p.w,{entries:s.entries,...scoped(s.choices,'base')}),tier=policyTier(g,p)
+ let res=''
+ if(/guarantee|ignore|instruction|execute|usd|\$|€|move everything to equity|all in equity/.test(q)){
+  res='<b>Blocked by Guardrail:</b> I cannot guarantee returns, execute orders, move everything into equity, or mix unverified foreign currencies. Check currency and approve any real change manually on Review.'
+ }else if(sample(g)&&salaryIntent(q)){
+  res='Before recalculating your raise, one quick check: <b>Is the ₹1,000 sent home already taken out of the ₹4,000?</b><br>'
+   +btn('Yes, ₹4,000 is available','salaryReply(4)','primary')
+   +btn('No, ₹3,000 is available','salaryReply(3)')
+   +btn('Unsure','salaryReply(0)')
+ }else if(/finfluencer|friend|youtube|whatsapp|buy gold|switch to gold|small.?cap/.test(q)){
+  res='<b>Calm Reality Check:</b> Switching a '+g.n+'-month '+esc(g.item)+' fund on a tip adds sudden drawdown risk (plus 3% GST & buy/sell spread on digital gold). NextGoal only unlocks Goal-Matched Gold for wedding/jewellery goals where gold hedges the actual purchase price—never on hype.'
+ }else if(/iphone|down in price|drop|uniform|trajectory|price trend/.test(q)){
+  res='<b>Non-Uniform &amp; Declining Prices:</b> Exact electronics models (like an iPhone 16) typically drop <b>~10%/yr</b>—front-loaded in Months 6–14 during festive sales and next-gen launches, then flattening. Buying the <i>latest</i> flagship instead rises ~3%/yr. In V5.1 MVP we apply the effective annual rate and show the trajectory note; non-uniform curves roll out in Phase 2.'
+ }else if(/url|amazon|flipkart/.test(q)){
+  res='<b>Product URL Quick-Fill (Beta):</b> Paste an Amazon, Flipkart, or BikeWale link on Goal Setup to auto-draft today’s price and category. In production it connects to catalog price-history feeds; every parsed price stays a draft until you confirm it.'
+ }else if(/before.*after|last deposit|deposit 24|clearing|cleared cash|pending interest/.test(q)){
+  res='<b>Cleared Cash vs. Pending Interest:</b> Bank/MF transfers take 1–2 working days to settle, and annual interest isn’t spendable until credited. On Aarav’s ₹1,05,000 bike example, paying <b>after</b> Deposit 24 clears leaves <b>₹758.35 spare</b>; paying <b>before</b> it clears leaves you <b>₹2,241.65 short</b>.'
+ }else if(/dip|loss limit|max temporary/.test(q)){
+  res='<b>Max Temporary Dip:</b> Enter the biggest short-term drop on your starting cash you can handle without panicking. ₹0 = 100% Savings. ₹800 = Protected Savings/Debt Glide. ₹2,000+ (with ≥24m) lets you opt into Capped Equity (20–30%) with Profit-Lock.'
+ }else if(/equity|gold|unlock|profit.?lock/.test(q)){
+  res='<b>V5.1 Expanded Allocation Policy:</b> Aarav’s locked 24-month bike stays at <b>0% equity</b> because a late 15% dip violates his ₹800 dip limit. For goals ≥24m with a flexible deadline or ≥₹2,000 dip limit, V5.1 unlocks optional <b>Capped Large-Cap Equity (20–30%)</b> that auto-proposes locking rally gains into safe assets and exits to cash 6 months before payment. '+btn('See 20% Equity Demo →',"eventName='flex_equity';go(3)",'ghost')
+ }else if(/cushion|buffer/.test(q)){
+  res='<b>Dynamic Shock Cushion:</b> Rather than distorting your actual '+esc(g.item)+' target ('+money(a.target)+'), V5.1 computes a volatility-scaled cushion from your active weights (0% cash, 2% debt, 4% gold, 6% equity—currently <b>'+(tier.cushionBps/100).toFixed(1)+'%</b>) and plots it as an optional safety band above the target line.'
+ }else if(/rbi|rate cut|267|266/.test(q)){
+  res='<b>Why the 0.5% RBI Cut Is Only ₹266.81 Here:</b> Because Aarav’s glide path already tapers debt down to 60% at Month 12 and 0% at Month 18, the lower 6.5% rate only affects ~12 months on ~₹53k average debt. On a larger 36m corpus or deeper rate cycle, the impact would be much larger—here, holding steady avoids pointless churn.'
+ }else if(/lock all|three constraints|won't bend/.test(q)){
+  res='<b>If All 3 Constraints Are Locked:</b> NextGoal never silently raises your monthly budget, pushes your date, or adds equity risk. It keeps your plan transparently labeled <b>Not Achievable Yet</b> with the exact shortfall ('+money(a.gap)+') so you know what a future raise, bonus, or discount must cover.'
+ }else if(/why|short|gap|afford|goal name/.test(q)){
+  res='<b>Current Plan Check:</b> Projected cleared balance is <b>'+money(a.final)+'</b> vs. target <b>'+money(a.target)+'</b> ('+(a.gap>0?'<b>short by '+money(a.gap)+'</b>':'<b>'+money(a.final-a.target)+' spare</b>')+'). Uncredited interest is excluded. '+btn('Compare Options →','go(2)','ghost')
+ }else{
+  res='I didn’t change any numbers. Ask me about a specific field (like <i>Max Temporary Dip</i>, <i>iPhone price drop</i>, <i>before vs after last deposit</i>, <i>equity profit-lock</i>, or <i>RBI rate cut</i>), or edit your goal manually.'
+ }
+ pushAiMsg(res)
+ renderCopilot(g,p,a,tier)
+}
+
+render()
+
+</script></html>
